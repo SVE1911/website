@@ -11,6 +11,7 @@ Cloudflare Pages passiert das automatisch bei jedem Commit.
 """
 
 import json
+import re
 import shutil
 import sys
 from datetime import datetime
@@ -32,6 +33,24 @@ def lade_yaml(name):
         sys.exit(f"FEHLER: {pfad} fehlt.")
     with pfad.open(encoding="utf-8") as f:
         return yaml.safe_load(f)
+
+
+def lade_widget(dateiname):
+    """Liest einen fussball.de-Widget-Code aus data/widgets/.
+
+    Der Code ist mehrzeiliges HTML und laesst sich in YAML nur mit strenger
+    Einrueckung unterbringen. Deshalb liegt er in eigenen Dateien: einfach
+    hineinkopieren, fertig. Fehlt die Datei oder steht nur ein Kommentar
+    darin, gilt das Widget als nicht hinterlegt.
+    """
+    if not dateiname:
+        return ""
+    pfad = DATEN / "widgets" / dateiname
+    if not pfad.exists():
+        return ""
+    inhalt = pfad.read_text(encoding="utf-8")
+    ohne_kommentare = re.sub(r"<!--.*?-->", "", inhalt, flags=re.S).strip()
+    return inhalt.strip() if ohne_kommentare else ""
 
 
 def lade_instagram():
@@ -67,6 +86,10 @@ def pruefe(sportarten):
 
 def main():
     config = lade_yaml("config.yml")
+    fb = config["fussball_de"]
+    fb["vereinswidget"] = lade_widget(fb.get("vereinswidget_datei"))
+    for m in fb.get("mannschaften", []):
+        m["widget"] = lade_widget(m.get("datei"))
     sportarten = lade_yaml("sportarten.yml")
     sponsoren = lade_yaml("sponsoren.yml")
     beitraege = lade_instagram()
@@ -129,8 +152,11 @@ def main():
         encoding="utf-8",
     )
 
+    aktive = sum(1 for m in config["fussball_de"]["mannschaften"] if m["widget"])
+    if config["fussball_de"]["vereinswidget"]:
+        aktive += 1
     print(f"\nFertig. {len(sportarten)} Abteilungen, {len(beitraege)} Beiträge, "
-          f"{len(sponsoren)} Partner -> dist/")
+          f"{len(sponsoren)} Partner, {aktive} Widgets -> dist/")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,45 @@
+# Zentrale Einstellungen. Wer hier etwas aendert, aendert es auf allen Seiten.
+verein:
+  name: SV Eintracht 1911 Osterwieck e.V.
+  kurzname: Eintracht Osterwieck
+  gegruendet: 1911
+  strasse: Rudolf-Breitscheid-Allee 15a
+  ort: 38835 Osterwieck
+  mail: info@eintracht-osterwieck.de
+  instagram: https://www.instagram.com/eintrachtosterwieck/
+  facebook: https://www.facebook.com/eintracht.osterwieck
+
+design:
+  # Aus dem Vereinswappen ausgelesen. Aendert die ganze Seite.
+  vereinsfarbe: "#E0222C"
+
+# Leiste ganz oben. Leer lassen ("") blendet sie aus.
+hinweisleiste:
+  text: "Heimspiel Samstag, 15:00 · Sportanlage Ratsgarten · Eintritt frei"
+  link_text: "Ansetzungen"
+  link_ziel: "/#fussball"
+
+# Grosses Bild auf der Startseite
+kopfbereich:
+  bild: /img/kopfbild.jpg     # TODO: eigenes Foto, mindestens 1600 px breit
+  ueberzeile: Saison 2026/27
+  titel: Neue Saison, gleiche Adresse
+  link_text: Kader ansehen
+  link_ziel: "/#fussball"
+
+# fussball.de-Widgets.
+# Der Code steht NICHT hier, sondern in eigenen Dateien unter data/widgets/.
+# Dort kann er unveraendert hineinkopiert werden, ohne Einrueckungsregeln.
+fussball_de:
+  vereinswidget_datei: verein.html
+  mannschaften:
+    - name: 1. Herren
+      datei: herren-1.html
+    - name: 2. Herren
+      datei: herren-2.html
+    - name: A-Jugend
+      datei: a-jugend.html
+    - name: D-Jugend
+      datei: d-jugend.html
+    - name: E-Jugend
+      datei: e-jugend.html
