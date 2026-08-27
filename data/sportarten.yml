@@ -16,7 +16,9 @@
     zweiten Herrenmannschaft stellen wir zwei Teams im regulären Spielbetrieb.
     Gespielt wird auf der Sportanlage Ratsgarten.
   zeiten:
-    - [Trainingszeiten, "1. Mannschaft - Montag, Mittwoch, Freitag"]
+    - [Montag, "18:30 – 20:00"]
+    - [Mittwoch, "18:30 – 20:00"]
+    - [Freitag, "17:00 - 18:30"]
     - [Spielstätte, "Sportanlage Ratsgarten, Osterwieck"]
   link_text: Spielplan und Tabelle
   link_ziel: /#fussball
