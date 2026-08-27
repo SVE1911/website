@@ -27,18 +27,19 @@ kopfbereich:
   link_text: Kader ansehen
   link_ziel: "/#fussball"
 
-# fussball.de-Widgets. Code jeweils aus next.fussball.de/widgets kopieren.
-# Solange leer, zeigt die Seite den Platzhalter mit Klick-Freigabe.
+# fussball.de-Widgets.
+# Der Code steht NICHT hier, sondern in eigenen Dateien unter data/widgets/.
+# Dort kann er unveraendert hineinkopiert werden, ohne Einrueckungsregeln.
 fussball_de:
-  vereinswidget: ""
+  vereinswidget_datei: verein.html
   mannschaften:
     - name: 1. Herren
-      widget: ""
+      datei: herren-1.html
     - name: 2. Herren
-      widget: ""
+      datei: herren-2.html
     - name: A-Jugend
-      widget: ""
+      datei: a-jugend.html
     - name: D-Jugend
-      widget: ""
+      datei: d-jugend.html
     - name: E-Jugend
-      widget: ""
+      datei: e-jugend.html
