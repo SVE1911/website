@@ -53,6 +53,51 @@ def lade_widget(dateiname):
     return inhalt.strip() if ohne_kommentare else ""
 
 
+WIDGET_SEITE = """<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="robots" content="noindex">
+<style>
+  html,body{margin:0;padding:0;background:#fff;
+    font-family:'Inter',Helvetica,Arial,sans-serif;font-size:16px;color:#222}
+</style>
+</head><body>
+%s
+</body></html>
+"""
+
+
+def schreibe_widget_seiten(fb, ziel):
+    """Jedes Widget bekommt eine eigene Miniseite unter /widget/.
+
+    Grund: Das Ladeskript von fussball.de durchsucht das Dokument nur beim
+    Seitenaufbau nach Behaeltern. Wird der Behaelter spaeter per Klick
+    eingesetzt, bleibt er leer. In einer eigenen Seite, die erst nach dem
+    Klick in einem Rahmen geladen wird, laeuft das Skript normal ab - und
+    ohne Klick geht weiterhin keine Anfrage an fussball.de.
+    """
+    ordner = ziel / "widget"
+    ordner.mkdir(parents=True, exist_ok=True)
+    geschrieben = 0
+
+    def eine(name, code):
+        nonlocal geschrieben
+        if not code:
+            return ""
+        (ordner / f"{name}.html").write_text(WIDGET_SEITE % code, encoding="utf-8")
+        geschrieben += 1
+        return f"/widget/{name}.html"
+
+    fb["vereinswidget_url"] = eine("verein", fb.get("vereinswidget", ""))
+    for i, m in enumerate(fb.get("mannschaften", [])):
+        m["url"] = eine(f"team-{i}", m.get("widget", ""))
+
+    # Solange keine Mannschaftsdatei gefuellt ist, bleibt der ganze
+    # Umschalter aus dem Layout. Er kommt automatisch zurueck, sobald
+    # eine Datei unter data/widgets/ Inhalt hat.
+    fb["hat_teamwidgets"] = any(m.get("url") for m in fb.get("mannschaften", []))
+    return geschrieben
+
+
 def lade_instagram():
     """Fehlt die Datei oder ist sie kaputt, baut die Seite trotzdem."""
     pfad = DATEN / "instagram.json"
@@ -126,6 +171,8 @@ def main():
         shutil.rmtree(ZIEL)
     ZIEL.mkdir()
 
+    anzahl_widgets = schreibe_widget_seiten(config["fussball_de"], ZIEL)
+
     seiten = {"index.html": "index", "sportarten.html": "sportarten"}
     for datei, kennung in seiten.items():
         html = env.get_template(datei).render(seite=kennung, **gemeinsam)
@@ -152,11 +199,8 @@ def main():
         encoding="utf-8",
     )
 
-    aktive = sum(1 for m in config["fussball_de"]["mannschaften"] if m["widget"])
-    if config["fussball_de"]["vereinswidget"]:
-        aktive += 1
     print(f"\nFertig. {len(sportarten)} Abteilungen, {len(beitraege)} Beiträge, "
-          f"{len(sponsoren)} Partner, {aktive} Widgets -> dist/")
+          f"{len(sponsoren)} Partner, {anzahl_widgets} Widgets -> dist/")
 
 
 if __name__ == "__main__":
