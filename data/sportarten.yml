@@ -9,14 +9,14 @@
   name: Fußball Herren
   status: spielbetrieb
   status_text: Spielbetrieb · Kreisliga und Kreisklasse
-  kurz: 1. und 2. Herren, Kreisliga und Kreisklasse
+  kurz: 1. und 2. Herren, Lotto-Landesliga Nord und Harzoberliga
   bild: /img/sport/fussball-herren.jpg
   text: >
     Fußball begeistert die meisten unserer Mitglieder. Mit der ersten und
     zweiten Herrenmannschaft stellen wir zwei Teams im regulären Spielbetrieb.
     Gespielt wird auf der Sportanlage Ratsgarten.
   zeiten:
-    - [Trainingszeiten, "TODO ergänzen"]
+    - [Trainingszeiten, "1. Mannschaft - Montag, Mittwoch, Freitag"]
     - [Spielstätte, "Sportanlage Ratsgarten, Osterwieck"]
   link_text: Spielplan und Tabelle
   link_ziel: /#fussball
