@@ -1,0 +1,8 @@
+# Lange Zwischenspeicherung fuer Bilder und CSS, damit die Seite schnell bleibt.
+/img/*
+  Cache-Control: public, max-age=604800
+/css/*
+  Cache-Control: public, max-age=86400
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin

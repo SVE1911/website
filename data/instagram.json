@@ -1,0 +1,30 @@
+{
+  "abgerufen": "2026-08-13T06:00:00Z",
+  "konto": "eintrachtosterwieck",
+  "beitraege": [
+    {
+      "id": "beispiel-1",
+      "titel": "Saisonstart: Das ist unser Kader für die neue Spielzeit.",
+      "datum": "2026-08-10",
+      "datum_anzeige": "10. August",
+      "bild": "/img/instagram/beispiel-1.jpg",
+      "link": "https://www.instagram.com/eintrachtosterwieck/"
+    },
+    {
+      "id": "beispiel-2",
+      "titel": "Der neue Rasen ist angewachsen. Danke an alle beim Arbeitseinsatz.",
+      "datum": "2026-08-07",
+      "datum_anzeige": "7. August",
+      "bild": "/img/instagram/beispiel-2.jpg",
+      "link": "https://www.instagram.com/eintrachtosterwieck/"
+    },
+    {
+      "id": "beispiel-3",
+      "titel": "Testspiel im Regen, 60 Zuschauer am Zaun.",
+      "datum": "2026-08-03",
+      "datum_anzeige": "3. August",
+      "bild": "/img/instagram/beispiel-3.jpg",
+      "link": "https://www.instagram.com/eintrachtosterwieck/"
+    }
+  ]
+}

@@ -1,0 +1,172 @@
+# Die einzige Stelle, an der Trainingszeiten stehen.
+# Wird gleichzeitig fuer die Kacheln der Startseite und fuer /sportarten benutzt.
+#
+# status:  spielbetrieb | training | kurse | aufbau
+#          steuert Farbe und Text der Statuszeile
+# reihenfolge = Reihenfolge in dieser Datei
+
+- id: fussball-herren
+  name: Fußball Herren
+  status: spielbetrieb
+  status_text: Spielbetrieb · Kreisliga und Kreisklasse
+  kurz: 1. und 2. Herren, Kreisliga und Kreisklasse
+  bild: /img/sport/fussball-herren.jpg
+  text: >
+    Fußball begeistert die meisten unserer Mitglieder. Mit der ersten und
+    zweiten Herrenmannschaft stellen wir zwei Teams im regulären Spielbetrieb.
+    Gespielt wird auf der Sportanlage Ratsgarten.
+  zeiten:
+    - [Trainingszeiten, "TODO ergänzen"]
+    - [Spielstätte, "Sportanlage Ratsgarten, Osterwieck"]
+  link_text: Spielplan und Tabelle
+  link_ziel: /#fussball
+
+- id: jugendfussball
+  name: Jugendfußball
+  status: spielbetrieb
+  status_text: Spielbetrieb · Bambini bis A-Jugend
+  kurz: Bambini bis A-Jugend, Probetraining jederzeit
+  bild: /img/sport/jugendfussball.jpg
+  text: >
+    Wer neu anfangen will, kommt einfach zum Training, das erste Mal ist immer
+    unverbindlich. In den Ferien gibt es zusätzlich die Fußballschule.
+  zeiten:
+    - [Trainingszeiten, "TODO je Altersklasse ergänzen"]
+  link_text: Probetraining anfragen
+  link_ziel: "#idee"
+
+- id: darts
+  name: Darts · O-Town Bulls
+  status: spielbetrieb
+  status_text: Spielbetrieb · O-Town Bulls
+  kurz: Ligabetrieb und offene Abende im Vereinsheim
+  bild: /img/sport/darts.jpg
+  text: >
+    Unsere Dartabteilung spielt als O-Town Bulls im Ligabetrieb. Wer
+    hineinschnuppern möchte, ist bei den offenen Abenden im Vereinsheim
+    willkommen.
+  zeiten:
+    - [Trainingszeiten, "TODO ergänzen"]
+    - [Wo, "Vereinsheim Ratsgarten"]
+  link_text: Zur Abteilung
+  link_ziel: "#idee"
+
+- id: tischtennis
+  name: Tischtennis
+  status: spielbetrieb
+  status_text: Spielbetrieb · zwei Mannschaften
+  kurz: Zwei Mannschaften, Training Dienstag und Donnerstag
+  bild: /img/sport/tischtennis.jpg
+  text: >
+    Besonders stolz sind wir darauf, wieder zwei aktive Mannschaften im
+    regulären Spielbetrieb stellen zu können.
+  zeiten:
+    - [Dienstag, "19:00 – 21:00"]
+    - [Donnerstag, "17:45 – 19:00"]
+  kontakt:
+    rolle: Ansprechpartner
+    personen:
+      - name: Sophie Tietze
+        telefon: "0151 10373891"
+      - name: Michael Lange
+        telefon: "0151 67827410"
+  link_text: Mitspielen
+  link_ziel: "#idee"
+
+- id: schach
+  name: Schach
+  status: spielbetrieb
+  status_text: Spielbetrieb · Harzliga
+  kurz: Jeden ersten Montag im Monat, 19 bis 22 Uhr
+  bild: /img/sport/schach.jpg
+  text: >
+    Unsere Schachabteilung nimmt am aktiven Spielbetrieb in der Harzliga teil.
+  zeiten:
+    - [Jeder erste Montag, "19:00 – 22:00"]
+  kontakt:
+    rolle: Ansprechpartner
+    personen:
+      - name: Marco Lipke
+        mail: info@eintracht-osterwieck.de
+  link_text: Mitspielen
+  link_ziel: "#idee"
+
+- id: handball
+  name: Handball
+  status: training
+  status_text: Nur Training
+  kurz: Montag 20 bis 21:30 Uhr, kein Spielbetrieb
+  bild: /img/sport/handball.jpg
+  text: >
+    Unsere Handballer treffen sich regelmäßig, um in Form zu bleiben. Eine
+    aktive Mannschaft im Spielbetrieb gibt es in Osterwieck derzeit nicht.
+  zeiten:
+    - [Montag, "20:00 – 21:30"]
+  kontakt:
+    rolle: Ansprechpartner
+    personen:
+      - name: Ralf Hartmann
+        telefon: "0175 2412729"
+        mail: ralfhartmann321@gmail.com
+  link_text: Mitmachen
+  link_ziel: "#idee"
+
+- id: rehasport
+  name: Rehasport
+  status: kurse
+  status_text: Kurse · teilweise von der Krankenkasse gefördert
+  kurz: Drei Kurse, Mittwoch und Donnerstag abends
+  bild: /img/sport/rehasport.jpg
+  text: >
+    Im Rahmen des Vereins bieten wir Rehasport an. Es besteht ein vielfältiges
+    Angebot an unterschiedlichen Kursen, die teilweise von der Krankenkasse
+    gefördert werden.
+  zeiten:
+    - ["Mittwoch 19:00 – 20:00", Haltung und Bewegung]
+    - ["Mittwoch 20:00 – 21:00", Fitnesskurs für Männer]
+    - ["Donnerstag 19:30 – 20:30", Präventives Ausdauertraining]
+  kontakt:
+    rolle: Ansprechpartnerin
+    personen:
+      - name: Andrea Höpfner
+        telefon: "0174 3912672"
+        mail: hoepfner_andrea@t-online.de
+  link_text: Kurs anfragen
+  link_ziel: "#idee"
+
+- id: rentnersport
+  name: Rentnersport
+  status: kurse
+  status_text: Kurse · drei Angebote
+  kurz: Seniorengymnastik und Turnen, Montag bis Mittwoch
+  bild: /img/sport/rentnersport.jpg
+  text: >
+    Unsere erfahrenen Sportler bilden ein wichtiges Rückgrat des Vereins.
+    Deshalb gibt es drei verschiedene Angebote.
+  zeiten:
+    - ["Montag 20:00 – 22:00", Seniorengymnastik II]
+    - ["Dienstag 17:00 – 18:00", Turnen]
+    - ["Mittwoch 16:45 – 17:45", Seniorengymnastik I]
+  link_text: Kontakt aufnehmen
+  link_ziel: "#idee"
+
+- id: volleyball
+  name: Volleyball
+  status: aufbau
+  status_text: Im Aufbau
+  kurz: Wir suchen Mitstreiter für den Neustart
+  bild: /img/sport/volleyball.jpg
+  text: >
+    Volleyball stand in den vergangenen Jahren nicht auf der Agenda. Wir sind
+    aber bestrebt, hier wieder die Möglichkeit zur sportlichen Beteiligung zu
+    bieten. Wer mithelfen will, ist genau richtig.
+  zeiten: []
+  zeiten_leer_text: Noch keine festen Trainingszeiten
+  kontakt:
+    rolle: Ansprechpartner
+    personen:
+      - name: Lutz Leupold
+        telefon: "0179 6639609"
+        mail: info@fallstein-apotheke.de
+  link_text: Beim Neustart dabei sein
+  link_ziel: "#idee"

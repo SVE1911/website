@@ -1,0 +1,14 @@
+# Cloudflare Pages Weiterleitungen.
+# Die alten Wix-Adressen muessen hier stehen, sonst laufen bestehende Links
+# (Presse, Facebook-Posts, Foerderantraege) ins Leere.
+/kopie-von-weitere-sportaktivitaeten-1   /#aktuelles        301
+/kopie-von-neuer-strategischer-partner   /#ratsgarten       301
+/fussball                                 /#fussball         301
+/o-town-bulls                             /sportarten#darts  301
+/general-4                                /sportarten        301
+/general-7                                /#fussball         301
+/spielstaetten                            /#verein           301
+/verein                                   /#verein           301
+/unsere-sponsoren                         /#verein           301
+/kontakt                                  /#idee             301
+# TODO: restliche alte URLs ergaenzen, Liste steht in der Wix-Seitenverwaltung

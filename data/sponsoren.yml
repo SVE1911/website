@@ -1,0 +1,20 @@
+# Partner des Vereins. Logo als PNG oder SVG nach static/img/sponsoren/ legen.
+# Ohne "logo" wird der Name als Textkachel dargestellt.
+- name: Cut Cat 2
+  logo: ""
+  url: ""
+- name: Partner 2
+  logo: ""
+  url: ""
+- name: Partner 3
+  logo: ""
+  url: ""
+- name: Partner 4
+  logo: ""
+  url: ""
+- name: Partner 5
+  logo: ""
+  url: ""
+- name: Partner 6
+  logo: ""
+  url: ""

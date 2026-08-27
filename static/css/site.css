@@ -1,0 +1,287 @@
+
+/* ============================================================
+   ENTWURF D — nach dem Vorbild großer Modeseiten (H&M)
+   Prinzip: Das Foto ist der Inhalt, die Gestaltung tritt zurück.
+   Keine Rahmen, keine Schatten, keine Farbflächen außer Bild.
+   Schrift klein, Text unterstrichen, sehr viel Weißraum.
+   ============================================================ */
+:root{
+  --ink:#222222;
+  --ink-2:#6B6B6B;
+  --hair:#E3E3E3;
+  --soft:#F5F5F5;
+  --club:#1A56A8;      /* PLATZHALTER Vereinsfarbe, sparsam eingesetzt */
+  --sans:'Inter',Helvetica,Arial,sans-serif;
+  --pad:clamp(14px,3vw,34px);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:#fff;color:var(--ink);
+  font-family:var(--sans);font-size:17.5px;font-weight:400;line-height:1.62;
+  -webkit-font-smoothing:antialiased;
+}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4{margin:0;font-weight:500;line-height:1.15}
+
+/* Mikro-Label und Textlink — die zwei Bausteine dieser Sprache */
+.micro{
+  font-size:12.5px;letter-spacing:.13em;text-transform:uppercase;
+  font-weight:500;color:var(--ink-2);
+}
+.tlink{
+  display:inline-block;font-size:15px;letter-spacing:.06em;
+  text-transform:uppercase;font-weight:500;
+  border-bottom:1px solid currentColor;padding-bottom:3px;
+}
+.tlink:hover{color:var(--ink-2)}
+
+/* ---------- Aktionsleiste ---------- */
+.promo{
+  background:var(--ink);color:#fff;text-align:center;
+  padding:12px var(--pad);font-size:14px;letter-spacing:.08em;text-transform:uppercase;
+}
+.promo a{border-bottom:1px solid rgba(255,255,255,.55);padding-bottom:1px}
+
+/* ---------- Kopf ---------- */
+.head{
+  position:sticky;top:0;z-index:60;background:#fff;
+  border-bottom:1px solid var(--hair);
+}
+.head-in{display:flex;align-items:center;gap:30px;padding:0 var(--pad);min-height:76px}
+.logo{display:flex;align-items:center;gap:10px;margin-right:8px}
+.logo img{height:42px}
+.logo span{font-size:14.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;line-height:1.25;max-width:12ch}
+.mnav{display:flex;gap:22px;list-style:none;margin:0 auto 0 0;padding:0}
+.mnav a{font-size:15px;letter-spacing:.08em;text-transform:uppercase;font-weight:500;padding-block:27px;border-bottom:2px solid transparent;margin-bottom:-1px}
+.mnav a:hover{border-color:var(--ink)}
+.util{display:flex;align-items:center;gap:18px}
+.util a{font-size:14px;letter-spacing:.08em;text-transform:uppercase;font-weight:500}
+.util a:hover{color:var(--ink-2)}
+.burger{display:none;background:none;border:0;font-size:23px;line-height:1;cursor:pointer;color:inherit;padding:0}
+
+/* ---------- Kampagnen-Hero ---------- */
+.hero{position:relative;background:var(--soft)}
+.hero img{width:100%;height:min(86vh,760px);object-fit:cover;object-position:50% 35%}
+.hero-txt{
+  position:absolute;left:var(--pad);bottom:clamp(30px,5vw,64px);
+  color:#fff;text-shadow:0 1px 16px rgba(0,0,0,.5);max-width:30ch;
+}
+.hero-txt .micro{color:rgba(255,255,255,.9)}
+.hero-txt h1{font-size:clamp(2.2rem,4.6vw,3.5rem);font-weight:500;letter-spacing:-.015em;margin:12px 0 24px}
+.hero-txt .tlink{color:#fff;border-color:#fff}
+.hero-txt .tlink:hover{color:rgba(255,255,255,.75);border-color:rgba(255,255,255,.75)}
+
+/* ---------- Kachelreihe ---------- */
+.sports{padding-bottom:clamp(18px,3vw,34px)}
+.sports-head{
+  display:flex;justify-content:space-between;align-items:baseline;gap:18px;
+  padding:clamp(42px,5.5vw,74px) var(--pad) 24px;
+}
+.sports-head h2{font-size:20px;font-weight:600;letter-spacing:.09em;text-transform:uppercase}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.tile{display:block}
+/* Kacheln einheitlich entfaerbt: zwingt neun verschiedene Stockbilder
+   zu einem Bild. Farbe erscheint beim Darauffahren. */
+.tile img{
+  width:100%;aspect-ratio:4/5;object-fit:cover;background:var(--soft);
+  filter:grayscale(1) contrast(1.04) brightness(.98);
+  transition:filter .4s ease;
+}
+.tile:hover img,.tile:focus-visible img{filter:grayscale(0) contrast(1) brightness(1)}
+.tile .ph{
+  display:grid;place-items:center;
+  background-image:linear-gradient(var(--soft),var(--soft));
+}
+.tile .ph em{font-style:normal;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:#B4B4B4}
+.tile-cap{display:block;text-align:center;padding:20px 12px 40px}
+.tile-cap .st{display:block;font-size:12.5px;letter-spacing:.13em;text-transform:uppercase;font-weight:500;color:var(--ink-2);margin-bottom:7px}
+.tile-cap .st.on{color:var(--club)}
+.tile-cap .t{display:block;font-size:19px;font-weight:500;letter-spacing:.01em}
+.tile-cap .s{display:block;margin:7px 0 16px;font-size:16px;color:var(--ink-2)}
+
+/* ---------- Abschnitt ---------- */
+.sec{padding:clamp(46px,6.5vw,88px) var(--pad)}
+.sec-head{display:flex;justify-content:space-between;align-items:baseline;gap:18px;margin-bottom:26px}
+.sec-head h2{font-size:20px;font-weight:600;letter-spacing:.09em;text-transform:uppercase}
+
+/* Karussell wie eine Produktzeile */
+.rail{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}
+.rail::-webkit-scrollbar{display:none}
+.card{flex:0 0 clamp(232px,26vw,340px);scroll-snap-align:start}
+.card img,.card .ph{width:100%;aspect-ratio:3/4;object-fit:cover;background:var(--soft)}
+.card .ph{display:grid;place-items:center}
+.card .ph em{font-style:normal;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:#B4B4B4}
+.card .meta{display:block;padding:15px 2px 0}
+.card .meta .t{display:block;font-size:17.5px;font-weight:500;line-height:1.35;margin-bottom:5px}
+.card .meta .s{display:block;margin:0;font-size:14.5px;color:var(--ink-2)}
+.card:hover .meta .t{color:var(--club)}
+
+/* ---------- Zweispaltiges Editorial ---------- */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:0;align-items:stretch}
+.split img,.split .ph{width:100%;height:100%;min-height:340px;object-fit:cover;background:var(--soft)}
+.split .ph{display:grid;place-items:center}
+.split-txt{
+  display:flex;flex-direction:column;justify-content:center;
+  padding:clamp(30px,6vw,84px);background:var(--soft);
+}
+.split-txt h2{font-size:clamp(1.75rem,3vw,2.5rem);font-weight:500;margin:14px 0 20px;letter-spacing:-.01em}
+.split-txt p{margin:0 0 30px;color:#4A4A4A;max-width:42ch;font-size:18px}
+.split-txt .tlink{align-self:flex-start}
+
+/* ---------- Datenblock: Spielplan ---------- */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.slot{background:var(--soft);padding:clamp(26px,4vw,44px);text-align:center}
+.slot h3{font-size:17px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;margin-bottom:12px}
+.slot p{margin:0 auto;max-width:40ch;font-size:16px;color:var(--ink-2)}
+
+/* Spielzeile, ganz nüchtern */
+.fixtures{border-top:1px solid var(--hair)}
+.fx{display:grid;grid-template-columns:190px 1fr auto;gap:20px;align-items:center;padding:19px 0;border-bottom:1px solid var(--hair);font-size:17px}
+.fx .d{font-size:14px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-2)}
+.fx .h{font-weight:500}
+.fx .p{font-size:14px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-2);white-space:nowrap}
+
+/* Widget-Einbettung mit Klick-Freigabe (Datenschutz) */
+.embed{background:var(--soft);padding:clamp(26px,4vw,46px) var(--pad);text-align:center;margin-bottom:6px}
+.embed-in{max-width:62ch;margin:0 auto}
+.embed-in b{display:block;font-weight:600;font-size:17px;margin-bottom:10px}
+.embed-in p{margin:0 auto 22px;color:var(--ink-2);font-size:16px}
+.btn-s{
+  display:inline-block;background:var(--ink);color:#fff;border:0;cursor:pointer;
+  font-family:inherit;padding:14px 30px;font-size:14px;letter-spacing:.09em;
+  text-transform:uppercase;font-weight:500;
+}
+.btn-s:hover{background:var(--club)}
+.frame{border:1px solid var(--hair);background:#fff;text-align:left}
+.frame-bar{
+  display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  padding:10px 14px;border-bottom:1px solid var(--hair);background:var(--soft);
+  font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);
+}
+.frame table{width:100%;border-collapse:collapse;font-size:15.5px}
+.frame td{padding:11px 14px;border-bottom:1px solid var(--hair)}
+.frame td:last-child{text-align:right;color:var(--ink-2);white-space:nowrap}
+.frame .fremd{margin:0;padding:12px 14px;font-size:14px;color:#5A4A12;background:#FFF8E1}
+.tabs{display:flex;gap:26px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--hair);margin-bottom:6px}
+.tabs::-webkit-scrollbar{display:none}
+.tab{
+  flex:none;background:none;border:0;cursor:pointer;font-family:inherit;color:var(--ink-2);
+  font-size:14px;letter-spacing:.07em;text-transform:uppercase;font-weight:500;
+  padding:15px 0;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap;
+}
+.tab:hover{color:var(--ink)}
+.tab[aria-selected="true"]{color:var(--ink);border-color:var(--club)}
+
+/* ---------- Mitglied werden ---------- */
+.member{background:var(--soft);padding:clamp(44px,7vw,82px) var(--pad);text-align:center}
+.member h2{font-size:clamp(1.7rem,3vw,2.35rem);font-weight:500;margin-bottom:16px}
+.member p{margin:0 auto 32px;max-width:48ch;color:#4A4A4A;font-size:18px}
+.btn{
+  display:inline-block;background:var(--ink);color:#fff;
+  padding:17px 42px;font-size:14.5px;letter-spacing:.09em;text-transform:uppercase;font-weight:500;
+}
+.btn:hover{background:var(--club)}
+
+/* ---------- Partner ---------- */
+.logos{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.logos div{aspect-ratio:3/2;background:var(--soft);display:grid;place-items:center;font-size:12.5px;letter-spacing:.13em;color:#B4B4B4;text-transform:uppercase}
+
+/* ---------- Fuß ---------- */
+.foot{border-top:1px solid var(--hair);padding:clamp(38px,5vw,62px) var(--pad) 0}
+.foot-cols{display:grid;grid-template-columns:repeat(4,1fr);gap:30px}
+.foot h4{font-size:14px;letter-spacing:.11em;text-transform:uppercase;font-weight:600;margin-bottom:19px}
+.foot ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.foot li a{font-size:16px;color:#4A4A4A}
+.foot li a:hover{color:var(--ink);text-decoration:underline}
+.foot address{font-style:normal;font-size:16px;color:#4A4A4A;line-height:1.75}
+.social{display:flex;gap:16px;margin-top:44px;padding-top:22px;border-top:1px solid var(--hair)}
+.social a{font-size:14px;letter-spacing:.09em;text-transform:uppercase;color:#4A4A4A}
+.social a:hover{color:var(--ink)}
+.legal{
+  display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  padding:24px 0 40px;font-size:13.5px;letter-spacing:.04em;color:#8A8A8A;
+}
+
+.note{background:#EAF2FF;color:#4A3B00;font-size:14px;padding:8px var(--pad);text-align:center;letter-spacing:.03em}
+
+/* ---------- Responsiv ---------- */
+@media (max-width:900px){
+  .tiles{grid-template-columns:repeat(2,1fr)}
+  .sports-head{padding-bottom:18px}
+  .split{grid-template-columns:1fr}
+  .split img,.split .ph{min-height:260px}
+  .two,.foot-cols{grid-template-columns:1fr 1fr}
+  .logos{grid-template-columns:repeat(3,1fr)}
+  .mnav{
+    display:none;position:absolute;top:76px;left:0;right:0;background:#fff;
+    flex-direction:column;gap:0;border-bottom:1px solid var(--hair);padding:4px var(--pad) 14px;
+  }
+  .mnav.open{display:flex}
+  .mnav a{padding-block:16px;border-bottom:1px solid var(--hair);margin:0}
+  .burger{display:block;margin-right:auto}
+  .logo{order:-1}
+  .util a.hide-s{display:none}
+  .fx{grid-template-columns:1fr;gap:3px;padding:13px 0}
+}
+@media (max-width:560px){
+  .two,.foot-cols{grid-template-columns:1fr}
+  .tile-cap{padding:14px 8px 28px}
+  .tile-cap .t{font-size:17px}
+  .tile-cap .s{font-size:14px;margin:5px 0 12px}
+  .tile-cap .st{font-size:11.5px;letter-spacing:.1em}
+  .hero img{height:64vh}
+}
+:focus-visible{outline:2px solid var(--club);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ============ nur /sportarten ============ */
+.micro.on{color:var(--club)}
+.mnav a[aria-current]{border-color:var(--ink)}
+.phead{padding:clamp(38px,5.5vw,72px) var(--pad) clamp(26px,3.5vw,40px);max-width:70ch}
+.phead h1{font-size:clamp(2.1rem,4.4vw,3.2rem);font-weight:500;letter-spacing:-.015em;margin:12px 0 16px}
+.phead p{margin:0;color:#4A4A4A;font-size:18px}
+.chips{position:sticky;top:76px;z-index:50;background:#fff;
+  border-bottom:1px solid var(--hair);}
+.chips a{flex:none;font-size:14px;letter-spacing:.07em;text-transform:uppercase;font-weight:500;
+  color:var(--ink-2);padding:16px 0;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap;}
+.chips a:hover{color:var(--ink)}
+.chips a.active{color:var(--ink);border-color:var(--club)}
+.dep{border-bottom:1px solid var(--hair)}
+.dep img{width:100%;aspect-ratio:4/5;object-fit:cover;background:var(--soft);
+  filter:grayscale(1) contrast(1.04) brightness(.98);transition:filter .4s ease;}
+.dep:hover img{filter:none}
+.dep h2{font-size:clamp(1.5rem,2.8vw,2.15rem);font-weight:500;letter-spacing:-.01em;margin:10px 0 14px}
+.dep .txt{margin:0 0 26px;color:#4A4A4A;max-width:56ch}
+.times{border-top:1px solid var(--hair);margin-bottom:26px}
+.times .r{display:grid;grid-template-columns:210px 1fr;gap:18px;padding:13px 0;border-bottom:1px solid var(--hair);font-size:16.5px}
+.times .r .w{font-size:14px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-2)}
+.times .none{padding:13px 0;border-bottom:1px solid var(--hair);color:var(--ink-2);font-size:16.5px}
+.who{background:var(--soft);padding:20px 22px;margin-bottom:24px}
+.who .micro{margin-bottom:9px}
+.who b{font-weight:500}
+.who a{border-bottom:1px solid var(--hair)}
+.who a:hover{border-color:var(--ink)}
+.who .row{font-size:16.5px}
+.dep-links{display:flex;gap:26px;flex-wrap:wrap}
+.idea{background:var(--soft);padding:clamp(44px,7vw,82px) var(--pad);text-align:center}
+.idea h2{font-size:clamp(1.7rem,3vw,2.35rem);font-weight:500;margin:14px 0 16px}
+.idea p{margin:0 auto 30px;max-width:52ch;color:#4A4A4A;font-size:18px}
+.dep img{aspect-ratio:16/9;max-height:320px}
+.times .r{grid-template-columns:1fr;gap:2px}
+.chips{top:76px}
+/* Ergaenzungen, die beim Zusammenfuehren fehlten */
+html{scroll-padding-top:132px}
+.chips-in{display:flex;gap:26px;overflow-x:auto;scrollbar-width:none;padding:0 var(--pad)}
+.chips-in::-webkit-scrollbar{display:none}
+.dep-in{
+  display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);
+  gap:clamp(22px,4vw,60px);padding:clamp(34px,5vw,66px) var(--pad);align-items:start;
+}
+@media (max-width:900px){
+  html{scroll-padding-top:124px}
+  .dep-in{grid-template-columns:1fr}
+  .dep img{aspect-ratio:16/9;max-height:320px}
+  .times .r{grid-template-columns:1fr;gap:2px}
+}

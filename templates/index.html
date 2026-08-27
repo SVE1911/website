@@ -1,0 +1,156 @@
+{% extends "base.html" %}
+{% block title %}{{ v.name }} | Osterwieck{% endblock %}
+{% block canonical %}/{% endblock %}
+
+{% block inhalt %}
+<section class="hero">
+  <img src="{{ kopf.bild }}" alt="Sportanlage Ratsgarten in Osterwieck">
+  <div class="hero-txt">
+    <p class="micro">{{ kopf.ueberzeile }}</p>
+    <h1>{{ kopf.titel }}</h1>
+    <a class="tlink" href="{{ kopf.link_ziel }}">{{ kopf.link_text }}</a>
+  </div>
+</section>
+
+<!-- Neun Abteilungen, Quelle: data/sportarten.yml -->
+<section class="sports" id="sportarten">
+  <div class="sports-head">
+    <h2>Unsere Sportarten</h2>
+    <a class="tlink" href="/sportarten">Alle Trainingszeiten</a>
+  </div>
+  <div class="tiles">
+    {% for s in sportarten %}
+    <a class="tile" href="/sportarten#{{ s.id }}">
+      <img src="{{ s.bild }}" alt="{{ s.name }}" loading="lazy">
+      <span class="tile-cap">
+        <span class="st{% if s.status == 'spielbetrieb' %} on{% endif %}">{{ s.status_text.split(' · ')[0] }}</span>
+        <span class="t">{{ s.name }}</span>
+        <span class="s">{{ s.kurz }}</span>
+        <span class="tlink">Ansehen</span>
+      </span>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- Aktuelles, Quelle: data/instagram.json (automatisch erzeugt) -->
+<section class="sec" id="aktuelles">
+  <div class="sec-head">
+    <h2>Aktuelles</h2>
+    <a class="tlink" href="{{ v.instagram }}">Alle Beiträge</a>
+  </div>
+  {% if beitraege %}
+  <div class="rail">
+    {% for p in beitraege %}
+    <a class="card" href="{{ p.link }}">
+      <img src="{{ p.bild }}" alt="" loading="lazy">
+      <span class="meta">
+        <span class="t">{{ p.titel }}</span>
+        <span class="s">{{ p.datum_anzeige }}</span>
+      </span>
+    </a>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="embed"><div class="embed-in"><b>Noch keine Beiträge abgerufen</b>
+  <p>Sobald der automatische Abruf eingerichtet ist, erscheinen hier die letzten Instagram-Beiträge.</p></div></div>
+  {% endif %}
+</section>
+
+<section class="split" id="ratsgarten">
+  <img src="/img/ratsgarten.jpg" alt="Bauarbeiten auf der Sportanlage Ratsgarten" loading="lazy">
+  <div class="split-txt">
+    <p class="micro">Projekt Ratsgarten</p>
+    <h2>Wir bauen unseren Platz um</h2>
+    <p>Gutachten und Wasserversorgung sind erledigt, der Rasenplatz ist gerade in Arbeit. Danach folgen Anger und Kabinen. Alles Abschnitt für Abschnitt, in Eigenleistung und mit Partnern aus der Region.</p>
+    <a class="tlink" href="#verein">Mehr zum Projekt</a>
+  </div>
+</section>
+
+<!-- Spiele, Quelle: fussball.de-Widgets aus data/config.yml -->
+<section class="sec" id="fussball">
+  <div class="sec-head">
+    <h2>Spiele</h2>
+    <a class="tlink" href="https://www.fussball.de">Alles auf fussball.de</a>
+  </div>
+
+  <p class="micro" style="margin-bottom:14px">Dieses Wochenende · alle Mannschaften zusammen</p>
+  <div class="embed" id="box-verein" data-widget="{{ fb.vereinswidget | e }}">
+    <div class="embed-in">
+      <b>Spielplan aller Mannschaften</b>
+      <p>Die Daten kommen von fussball.de. Beim Laden wird eine Verbindung dorthin aufgebaut und die IP-Adresse übertragen. Deshalb erst auf Klick.</p>
+      <button class="btn-s" data-laden="verein">Spielplan laden</button>
+    </div>
+  </div>
+
+  <p class="micro" style="margin:34px 0 14px">Einzelne Mannschaft · Spielplan und Tabelle</p>
+  <div class="tabs" role="tablist" aria-label="Mannschaft wählen">
+    {% for m in fb.mannschaften %}
+    <button class="tab" role="tab" aria-selected="false" data-team="{{ m.name }}" data-widget="{{ m.widget | e }}">{{ m.name }}</button>
+    {% endfor %}
+  </div>
+  <div class="embed" id="box-team">
+    <div class="embed-in">
+      <b>Mannschaft wählen</b>
+      <p>Es wird immer nur ein Widget geladen. Das hält die Seite schnell und überträgt nur dann Daten, wenn jemand sie wirklich sehen will.</p>
+    </div>
+  </div>
+</section>
+
+<section class="member" id="mitglied">
+  <p class="micro">Mitmachen</p>
+  <h2>Erst zuschauen, dann mittrainieren</h2>
+  <p>Das erste Training ist kostenlos und unverbindlich. Schreib uns kurz, um wen es geht, dann nennen wir dir Termin und Ansprechpartner.</p>
+  <a class="btn" href="mailto:{{ v.mail }}?subject=Anfrage%20über%20die%20Website">Termin anfragen</a>
+</section>
+
+<section class="sec" id="verein">
+  <div class="sec-head">
+    <h2>Partner</h2>
+    <a class="tlink" href="mailto:{{ v.mail }}?subject=Sponsoring">Sponsor werden</a>
+  </div>
+  <div class="logos">
+    {% for sp in sponsoren %}
+    <div>{% if sp.get('logo') %}<img src="{{ sp.logo }}" alt="{{ sp.name }}">{% else %}{{ sp.name }}{% endif %}</div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}
+
+{% block skripte %}
+<script>
+  /* fussball.de-Widgets erst nach Klick einsetzen.
+     Der Code kommt aus data/config.yml. Ist er leer, erscheint ein Hinweis. */
+  function einsetzen(box, code, titel){
+    if (!code) {
+      box.innerHTML = '<div class="embed-in"><b>' + titel + '</b>'
+        + '<p>Noch kein Widget-Code hinterlegt. Er wird in <code>data/config.yml</code> eingetragen '
+        + 'und stammt aus dem Widget-Center unter next.fussball.de/widgets.</p></div>';
+      return;
+    }
+    box.innerHTML = code;
+    // Skripte im eingefuegten Code ausfuehren
+    box.querySelectorAll('script').forEach(function(alt){
+      var neu = document.createElement('script');
+      if (alt.src) { neu.src = alt.src; } else { neu.textContent = alt.textContent; }
+      document.body.appendChild(neu);
+    });
+  }
+
+  var boxVerein = document.getElementById('box-verein');
+  boxVerein.addEventListener('click', function(e){
+    if (!e.target.matches('[data-laden]')) return;
+    einsetzen(boxVerein, boxVerein.dataset.widget, 'Spielplan aller Mannschaften');
+  });
+
+  var boxTeam = document.getElementById('box-team');
+  var tabs = document.querySelectorAll('.tab');
+  tabs.forEach(function(tab){
+    tab.addEventListener('click', function(){
+      tabs.forEach(function(t){ t.setAttribute('aria-selected','false'); });
+      tab.setAttribute('aria-selected','true');
+      einsetzen(boxTeam, tab.dataset.widget, tab.dataset.team);
+    });
+  });
+</script>
+{% endblock %}

@@ -1,0 +1,40 @@
+name: Instagram-Beiträge holen
+
+# Laeuft viermal taeglich und laesst sich zusaetzlich per Hand starten.
+on:
+  schedule:
+    - cron: "15 5,11,16,20 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  abrufen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Beiträge und Bilder holen
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+        run: python scripts/fetch_instagram.py
+
+      - name: Änderungen committen
+        run: |
+          git config user.name "Instagram-Bot"
+          git config user.email "actions@github.com"
+          git add data/instagram.json static/img/instagram
+          if git diff --staged --quiet; then
+            echo "Keine neuen Beiträge, nichts zu tun."
+          else
+            git commit -m "Instagram-Beiträge aktualisiert"
+            git push
+          fi

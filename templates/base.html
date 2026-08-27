@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}{{ v.name }}{% endblock %}</title>
+<meta name="description" content="{% block description %}Fußball, Tischtennis, Darts, Schach, Handball, Rehasport, Rentnersport und Volleyball beim {{ v.name }} in Osterwieck.{% endblock %}">
+<link rel="canonical" href="{{ basis_url }}{% block canonical %}/{% endblock %}">
+<link rel="icon" href="/img/favicon.ico" sizes="any">
+<link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/site.css">
+<style>:root{--club:{{ design.vereinsfarbe }}}</style>
+</head>
+<body>
+
+{% if hinweis.get('text') %}
+<div class="promo">{{ hinweis.text }}{% if hinweis.get('link_text') %} — <a href="{{ hinweis.link_ziel }}">{{ hinweis.link_text }}</a>{% endif %}</div>
+{% endif %}
+
+<header class="head">
+  <div class="head-in">
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="mnav" aria-label="Menü öffnen">☰</button>
+    <a class="logo" href="/">
+      <img src="/img/logo.svg" width="34" height="44" alt="Wappen {{ v.name }}">
+      <span>{{ v.kurzname }}</span>
+    </a>
+    <ul class="mnav" id="mnav">
+      <li><a href="/sportarten"{% if seite == 'sportarten' %} aria-current="page"{% endif %}>Sportarten</a></li>
+      <li><a href="/#fussball">Fußball</a></li>
+      <li><a href="/#aktuelles">Aktuelles</a></li>
+      <li><a href="/#ratsgarten">Ratsgarten</a></li>
+      <li><a href="/#verein">Verein</a></li>
+    </ul>
+    <div class="util">
+      <a class="hide-s" href="/#fussball">Spielplan</a>
+      <a href="{% if seite == 'sportarten' %}#idee{% else %}#mitglied{% endif %}">Mitglied werden</a>
+    </div>
+  </div>
+</header>
+
+{% block inhalt %}{% endblock %}
+
+<footer class="foot">
+  <div class="foot-cols">
+    <div>
+      <h4>Sportarten</h4>
+      <ul>
+        {% for s in sportarten[:5] %}
+        <li><a href="/sportarten#{{ s.id }}">{{ s.name }}</a></li>
+        {% endfor %}
+      </ul>
+    </div>
+    <div>
+      <h4>Verein</h4>
+      <ul>
+        <li><a href="/#verein">Vorstand</a></li>
+        <li><a href="/#verein">Spielstätten</a></li>
+        <li><a href="/#verein">Sponsoren</a></li>
+        <li><a href="/#ratsgarten">Sanierung Ratsgarten</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Service</h4>
+      <ul>
+        <li><a href="/#mitglied">Mitglied werden</a></li>
+        <li><a href="/#verein">Beiträge</a></li>
+        <li><a href="mailto:{{ v.mail }}">Kontakt</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Kontakt</h4>
+      <address>
+        {{ v.name }}<br>
+        {{ v.strasse }}<br>
+        {{ v.ort }}<br>
+        <a href="mailto:{{ v.mail }}">{{ v.mail }}</a>
+      </address>
+    </div>
+  </div>
+  <div class="social">
+    <a href="{{ v.instagram }}">Instagram</a>
+    <a href="{{ v.facebook }}">Facebook</a>
+  </div>
+  <div class="legal">
+    <span>© {{ jahr }} {{ v.name }}</span>
+    <span><a href="/impressum">Impressum</a> · <a href="/datenschutz">Datenschutz</a> · Ohne Cookies, ohne Tracking</span>
+  </div>
+</footer>
+
+<script>
+  var b=document.getElementById('burger'),n=document.getElementById('mnav');
+  b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');});
+  n.addEventListener('click',function(e){if(e.target.tagName==='A'){n.classList.remove('open');b.setAttribute('aria-expanded','false');}});
+</script>
+{% block skripte %}{% endblock %}
+</body>
+</html>
