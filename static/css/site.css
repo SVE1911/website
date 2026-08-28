@@ -186,7 +186,11 @@ h1,h2,h3,h4{margin:0;font-weight:500;line-height:1.15}
 
 /* ---------- Partner ---------- */
 .logos{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
-.logos div{aspect-ratio:3/2;background:var(--soft);display:grid;place-items:center;font-size:12.5px;letter-spacing:.13em;color:#B4B4B4;text-transform:uppercase}
+.logos div{aspect-ratio:16/9;background:#fff;display:grid;place-items:center;font-size:12.5px;letter-spacing:.13em;color:#B4B4B4;text-transform:uppercase}
+.logos img{width:100%;height:100%;object-fit:contain;display:block}
+.logos--gross{grid-template-columns:repeat(3,1fr);margin-bottom:6px}
+.logos a{display:block;width:100%;height:100%}
+.logos a:hover{opacity:.65;transition:opacity .25s ease}
 
 /* ---------- Fuß ---------- */
 .foot{border-top:1px solid var(--hair);padding:clamp(38px,5vw,62px) var(--pad) 0}
@@ -214,6 +218,7 @@ h1,h2,h3,h4{margin:0;font-weight:500;line-height:1.15}
   .split img,.split .ph{min-height:260px}
   .two,.foot-cols{grid-template-columns:1fr 1fr}
   .logos{grid-template-columns:repeat(3,1fr)}
+  .logos--gross{grid-template-columns:repeat(2,1fr)}
   .mnav{
     display:none;position:absolute;top:76px;left:0;right:0;background:#fff;
     flex-direction:column;gap:0;border-bottom:1px solid var(--hair);padding:4px var(--pad) 14px;

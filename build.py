@@ -98,6 +98,36 @@ def schreibe_widget_seiten(fb, ziel):
     return geschrieben
 
 
+STUFEN = [
+    ("premium", "Premium-Partner"),
+    ("partner", "Team-Partner"),
+    ("bande", "Bandenpartner"),
+    ("eintracht100", "Eintracht 100 · Förderpool Jugend"),
+    ("", "Partner"),
+]
+
+
+def gruppieren(sponsoren):
+    """Ordnet die Partner nach den Stufen aus dem Sponsorenkonzept.
+
+    Gibt nur belegte Gruppen zurueck. Ist alles in einer Gruppe, wird sie
+    ohne Ueberschrift gezeigt - dann wirkt die Seite nicht unnoetig
+    verschachtelt, solange die Stufen noch nicht zugeordnet sind.
+    """
+    gruppen = []
+    for schluessel, titel in STUFEN:
+        drin = [s for s in sponsoren if (s.get("stufe") or "") == schluessel]
+        if drin:
+            gruppen.append({"schluessel": schluessel, "titel": titel, "partner": drin})
+    unbekannt = [s for s in sponsoren
+                 if (s.get("stufe") or "") not in {k for k, _ in STUFEN}]
+    if unbekannt:
+        namen = ", ".join(s.get("name", "?") for s in unbekannt)
+        print(f"  WARNUNG: unbekannte Stufe bei {namen}")
+        gruppen.append({"schluessel": "", "titel": "Partner", "partner": unbekannt})
+    return gruppen
+
+
 def lade_instagram():
     """Fehlt die Datei oder ist sie kaputt, baut die Seite trotzdem."""
     pfad = DATEN / "instagram.json"
@@ -162,6 +192,7 @@ def main():
         "fb": config["fussball_de"],
         "sportarten": sportarten,
         "sponsoren": sponsoren,
+        "sponsorengruppen": gruppieren(sponsoren),
         "beitraege": beitraege,
         "jahr": datetime.now().year,
         "basis_url": BASIS_URL,

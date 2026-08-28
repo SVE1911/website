@@ -1,20 +1,153 @@
-# Partner des Vereins. Logo als PNG oder SVG nach static/img/sponsoren/ legen.
-# Ohne "logo" wird der Name als Textkachel dargestellt.
-- name: Cut Cat 2
-  logo: ""
+# Partner des Vereins.
+#
+# stufe: steuert Gruppierung und Größe auf der Seite. Grundlage ist das
+#        Sponsorenkonzept des Vereins:
+#          premium      Premium-Partner eines Teams (exklusiv)
+#          partner      Team-Partner
+#          bande        Bandensponsoring
+#          eintracht100 Förderpool Jugendarbeit
+#        Leer lassen = Sammelgruppe "Partner".
+#
+# url:   Laut Sponsorenkonzept ist "Firmenlogo inkl. Verlinkung auf der
+#        Vereinswebseite" eine zugesagte Leistung. Bitte überall ergänzen.
+
+- name: Volksbank Börßum-Hornburg eG
+  logo: /img/sponsoren/volksbank.webp
   url: ""
-- name: Partner 2
-  logo: ""
+  stufe: ""
+- name: 3B Metallbau
+  logo: /img/sponsoren/3b-metallbau.webp
   url: ""
-- name: Partner 3
-  logo: ""
+  stufe: ""
+- name: ApoCare Häusliche Pflege
+  logo: /img/sponsoren/apocare.webp
   url: ""
-- name: Partner 4
-  logo: ""
+  stufe: ""
+- name: Auto Engel GmbH
+  logo: /img/sponsoren/auto-engel.webp
   url: ""
-- name: Partner 5
-  logo: ""
+  stufe: ""
+- name: tecis · Lars Röver
+  logo: /img/sponsoren/tecis.webp
   url: ""
-- name: Partner 6
-  logo: ""
+  stufe: ""
+- name: Autohaus Osterwieck
+  logo: /img/sponsoren/autohaus-osterwieck.webp
   url: ""
+  stufe: ""
+- name: BOREK media
+  logo: /img/sponsoren/borek.webp
+  url: ""
+  stufe: ""
+- name: Brauner Hirsch Osterwieck
+  logo: /img/sponsoren/brauner-hirsch.webp
+  url: ""
+  stufe: ""
+- name: Elektro Dörge GmbH & Co. KG
+  logo: /img/sponsoren/elektro-doerge.webp
+  url: ""
+  stufe: ""
+- name: Druckluft Krenge GmbH
+  logo: /img/sponsoren/druckluft-krenge.webp
+  url: ""
+  stufe: ""
+- name: energieberatungszentrum
+  logo: /img/sponsoren/ebz.webp
+  url: ""
+  stufe: ""
+- name: EDEKA Habermann
+  logo: /img/sponsoren/edeka-habermann.webp
+  url: ""
+  stufe: ""
+- name: Eger Hörakustik
+  logo: /img/sponsoren/eger.webp
+  url: ""
+  stufe: ""
+- name: Fallstein-Apotheke
+  logo: /img/sponsoren/fallstein-apotheke.webp
+  url: ""
+  stufe: ""
+- name: GMO
+  logo: /img/sponsoren/gmo.webp
+  url: ""
+  stufe: ""
+- name: Hahne Spedition
+  logo: /img/sponsoren/hahne.webp
+  url: ""
+  stufe: ""
+- name: Harzsparkasse
+  logo: /img/sponsoren/harzsparkasse.webp
+  url: ""
+  stufe: ""
+- name: Industriebau Wernigerode
+  logo: /img/sponsoren/industriebau-wernigerode.webp
+  url: ""
+  stufe: ""
+- name: Little Diner
+  logo: /img/sponsoren/little-diner.webp
+  url: ""
+  stufe: ""
+- name: Schrader Fahrzeugtechnik Fallstein
+  logo: /img/sponsoren/schrader-fahrzeugtechnik.webp
+  url: ""
+  stufe: ""
+- name: Deutsche Glasfaser
+  logo: /img/sponsoren/deutsche-glasfaser.webp
+  url: ""
+  stufe: ""
+- name: Eventwerk Osterwieck
+  logo: /img/sponsoren/eventwerk.webp
+  url: ""
+  stufe: ""
+- name: Hasseröder
+  logo: /img/sponsoren/hasseroeder.webp
+  url: ""
+  stufe: ""
+- name: Zander & Gerlach Bauelemente GmbH
+  logo: /img/sponsoren/zander-gerlach.webp
+  url: ""
+  stufe: ""
+- name: Steuerkanzlei Dirk Klein
+  logo: /img/sponsoren/steuerkanzlei-klein.webp
+  url: ""
+  stufe: ""
+- name: Ramme Electric Machines GmbH
+  logo: /img/sponsoren/ramme.webp
+  url: ""
+  stufe: ""
+- name: MACOVISION
+  logo: /img/sponsoren/macovision.webp
+  url: ""
+  stufe: ""
+- name: OVB Vermögensberatung
+  logo: /img/sponsoren/ovb.webp
+  url: ""
+  stufe: ""
+- name: ÖSA Versicherungen · Ralf Döppelheuer
+  logo: /img/sponsoren/oesa.webp
+  url: ""
+  stufe: ""
+- name: Rose Sandstrahlen
+  logo: /img/sponsoren/rose.webp
+  url: ""
+  stufe: ""
+- name: S&P Innenausbau
+  logo: /img/sponsoren/sp-innenausbau.webp
+  url: ""
+  stufe: ""
+- name: Stark Soul
+  logo: /img/sponsoren/stark-soul.webp
+  url: ""
+  stufe: ""
+- name: Wohnungsgesellschaft Osterwieck mbH
+  logo: /img/sponsoren/wgo.webp
+  url: ""
+  stufe: ""
+- name: DIWA Bau GmbH
+  logo: /img/sponsoren/diwa-bau.webp
+  url: ""
+  stufe: ""
+- name: Mobiler Home Service · Michaela Blankenburg
+  logo: /img/sponsoren/mobiler-home-service.webp
+  url: ""
+  stufe: ""

@@ -111,11 +111,20 @@
     <h2>Partner</h2>
     <a class="tlink" href="mailto:{{ v.mail }}?subject=Sponsoring">Sponsor werden</a>
   </div>
-  <div class="logos">
-    {% for sp in sponsoren %}
-    <div>{% if sp.get('logo') %}<img src="{{ sp.logo }}" alt="{{ sp.name }}">{% else %}{{ sp.name }}{% endif %}</div>
+  {% for g in sponsorengruppen %}
+  {% if sponsorengruppen | length > 1 %}
+  <p class="micro" style="margin:{% if not loop.first %}38px{% else %}0{% endif %} 0 14px">{{ g.titel }}</p>
+  {% endif %}
+  <div class="logos{% if g.schluessel == 'premium' %} logos--gross{% endif %}">
+    {% for sp in g.partner %}
+    <div>
+      {% if sp.get('url') %}<a href="{{ sp.url }}" title="{{ sp.name }}" rel="noopener">{% endif %}
+      {% if sp.get('logo') %}<img src="{{ sp.logo }}" alt="{{ sp.name }}" loading="lazy">{% else %}{{ sp.name }}{% endif %}
+      {% if sp.get('url') %}</a>{% endif %}
+    </div>
     {% endfor %}
   </div>
+  {% endfor %}
 </section>
 {% endblock %}
 
