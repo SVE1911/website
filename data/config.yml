@@ -29,7 +29,6 @@ kopfbereich:
 
 # fussball.de-Widgets.
 # Der Code steht NICHT hier, sondern in eigenen Dateien unter data/widgets/.
-# Dort kann er unveraendert hineinkopiert werden, ohne Einrueckungsregeln.
 fussball_de:
   vereinswidget_datei: verein.html
   mannschaften:
@@ -37,20 +36,9 @@ fussball_de:
       datei: herren-1.html
     - name: 2. Herren
       datei: herren-2.html
-    - name: B-Jugend
-      datei: b-jugend.html
+    - name: A-Jugend
+      datei: a-jugend.html
     - name: D-Jugend
       datei: d-jugend.html
-    - name: EI-Jugend
-      datei: e1-jugend.html
-    - name: C-Jugend
-      datei: c-jugend.html
-      - name: EII-Jugend
-      datei: e2-jugend.html
-      - name: FI-Jugend
-      datei: f1-jugend.html
-      - name: FII-Jugend
-      datei: f2-jugend.html
-      - name: G-Jugend
-      datei: g-jugend.htlm
-      
+    - name: E-Jugend
+      datei: e-jugend.html
