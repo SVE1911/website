@@ -290,3 +290,19 @@ html{scroll-padding-top:132px}
   .dep img{aspect-ratio:16/9;max-height:320px}
   .times .r{grid-template-columns:1fr;gap:2px}
 }
+
+/* Mannschaften innerhalb einer Abteilung (z. B. Nachwuchs) */
+.teams{border-top:1px solid var(--hair);margin-bottom:26px}
+.team{
+  display:grid;grid-template-columns:1fr auto;gap:14px 24px;align-items:baseline;
+  padding:14px 0;border-bottom:1px solid var(--hair);
+}
+.team b{font-weight:500;font-size:17px;display:block}
+.team .trainer{display:block;font-size:14.5px;color:var(--ink-2);margin-top:2px}
+.team-zeiten{display:grid;gap:3px;text-align:right;font-size:16px;white-space:nowrap}
+.team-zeiten span{color:var(--ink-2)}
+.team-zeiten em{font-style:normal;color:var(--ink);margin-left:6px}
+@media (max-width:640px){
+  .team{grid-template-columns:1fr;gap:6px}
+  .team-zeiten{text-align:left}
+}

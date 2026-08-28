@@ -27,6 +27,22 @@
       <h2>{{ s.name }}</h2>
       <p class="txt">{{ s.text }}</p>
 
+      {% if s.get('teams') %}
+      <div class="teams">
+        {% for m in s.teams %}
+        <div class="team">
+          <div>
+            <b>{{ m.name }}</b>
+            {% if m.get('trainer') %}<span class="trainer">{{ m.trainer | join(' · ') }}</span>{% endif %}
+          </div>
+          <div class="team-zeiten">
+            {% for z in m.zeiten %}<span>{{ z[0] }} <em>{{ z[1] }}</em></span>{% endfor %}
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+      {% endif %}
+
       <div class="times">
         {% if s.get('zeiten') %}
           {% for z in s.zeiten %}

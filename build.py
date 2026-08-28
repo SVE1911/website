@@ -151,6 +151,11 @@ def pruefe(sportarten):
         for feld in ("id", "name", "status", "status_text", "kurz", "text", "bild"):
             if not s.get(feld):
                 probleme.append(f"{s.get('id', '?')}: Feld '{feld}' fehlt")
+        for team in s.get("teams") or []:
+            for feld in ("name", "zeiten"):
+                if not team.get(feld):
+                    probleme.append(
+                        f"{s.get('id')}: Team '{team.get('name', '?')}' ohne '{feld}'")
         if s.get("status") not in erlaubt:
             probleme.append(f"{s.get('id')}: status '{s.get('status')}' unbekannt")
         if s.get("id") in ids:

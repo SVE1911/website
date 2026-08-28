@@ -9,16 +9,14 @@
   name: Fußball Herren
   status: spielbetrieb
   status_text: Spielbetrieb · Kreisliga und Kreisklasse
-  kurz: 1. und 2. Herren, Lotto-Landesliga Nord und Harzoberliga
+  kurz: 1. und 2. Herren, Kreisliga und Kreisklasse
   bild: /img/sport/fussball-herren.jpg
   text: >
     Fußball begeistert die meisten unserer Mitglieder. Mit der ersten und
     zweiten Herrenmannschaft stellen wir zwei Teams im regulären Spielbetrieb.
     Gespielt wird auf der Sportanlage Ratsgarten.
   zeiten:
-    - [Montag, "18:30 – 20:00"]
-    - [Mittwoch, "18:30 – 20:00"]
-    - [Freitag, "17:00 - 18:30"]
+    - [Trainingszeiten, "TODO ergänzen"]
     - [Spielstätte, "Sportanlage Ratsgarten, Osterwieck"]
   link_text: Spielplan und Tabelle
   link_ziel: /#fussball
@@ -26,14 +24,45 @@
 - id: jugendfussball
   name: Jugendfußball
   status: spielbetrieb
-  status_text: Spielbetrieb · Bambini bis A-Jugend
-  kurz: Bambini bis A-Jugend, Probetraining jederzeit
+  status_text: Spielbetrieb · G-Jugend bis B-Jugend
+  kurz: Sieben Mannschaften von der G- bis zur B-Jugend
   bild: /img/sport/jugendfussball.jpg
   text: >
+    Von der G-Jugend bis zur B-Jugend trainieren bei uns sieben Mannschaften.
     Wer neu anfangen will, kommt einfach zum Training, das erste Mal ist immer
     unverbindlich. In den Ferien gibt es zusätzlich die Fußballschule.
-  zeiten:
-    - [Trainingszeiten, "TODO je Altersklasse ergänzen"]
+  # Zeiten für den Rasen, Saison 2026/2027
+  teams:
+    - name: B-Jugend
+      trainer: [F. Thaele, J. Blankenburg]
+      zeiten:
+        - [Dienstag, "17:30 – 19:00"]
+        - [Donnerstag, "17:30 – 19:00"]
+    - name: C-Jugend
+      trainer: [R. Sels, J. Runge]
+      zeiten:
+        - [Dienstag, "17:00 – 18:30"]
+        - [Donnerstag, "17:00 – 18:30"]
+    - name: D-Jugend
+      trainer: [H. Krüger, H. Deicke]
+      zeiten:
+        - [Dienstag, "16:00 – 17:30"]
+        - [Donnerstag, "16:00 – 17:30"]
+    - name: E-Jugend I und II
+      trainer: [H. Seubert, C. Crobeddu, T. Meinert, K. Molik]
+      zeiten:
+        - [Montag, "17:00 – 18:30"]
+        - [Freitag, "15:30 – 17:00"]
+    - name: F-Jugend I und II
+      trainer: [M. Theuerkauf, V. Schmidt]
+      zeiten:
+        - [Montag, "17:00 – 18:30"]
+        - [Mittwoch, "17:00 – 18:30"]
+    - name: G-Jugend
+      trainer: [T. Hantsche, M. Hauch]
+      zeiten:
+        - [Montag, "16:30 – 17:30"]
+        - [Mittwoch, "16:30 – 17:30"]
   link_text: Probetraining anfragen
   link_ziel: "#idee"
 
@@ -49,7 +78,7 @@
     willkommen.
   zeiten:
     - [Trainingszeiten, "TODO ergänzen"]
-    - [Wo, "Aula Alte Stephani-Schule"]
+    - [Wo, "Vereinsheim Ratsgarten"]
   link_text: Zur Abteilung
   link_ziel: "#idee"
 
