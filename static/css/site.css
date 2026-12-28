@@ -207,6 +207,7 @@ h1,h2,h3,h4{margin:0;font-weight:500;line-height:1.15}
 .logos div{aspect-ratio:16/9;background:#fff;display:grid;place-items:center;font-size:12.5px;letter-spacing:.13em;color:#B4B4B4;text-transform:uppercase}
 .logos img{width:100%;height:100%;object-fit:contain;display:block}
 .logos--gross{grid-template-columns:repeat(3,1fr);margin-bottom:6px}
+.logos--zwei{grid-template-columns:repeat(2,1fr)}
 .logos a{display:block;width:100%;height:100%}
 .logos a:hover{opacity:.65;transition:opacity .25s ease}
 
