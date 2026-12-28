@@ -1,9 +1,9 @@
 
 /* ============================================================
-   ENTWURF D — nach dem Vorbild großer Modeseiten (H&M)
-   Prinzip: Das Foto ist der Inhalt, die Gestaltung tritt zurück.
-   Keine Rahmen, keine Schatten, keine Farbflächen außer Bild.
-   Schrift klein, Text unterstrichen, sehr viel Weißraum.
+   ENTWURF D â€” nach dem Vorbild groÃŸer Modeseiten (H&M)
+   Prinzip: Das Foto ist der Inhalt, die Gestaltung tritt zurÃ¼ck.
+   Keine Rahmen, keine Schatten, keine FarbflÃ¤chen auÃŸer Bild.
+   Schrift klein, Text unterstrichen, sehr viel WeiÃŸraum.
    ============================================================ */
 :root{
   --ink:#222222;
@@ -25,7 +25,7 @@ img{display:block;max-width:100%;height:auto}
 a{color:inherit;text-decoration:none}
 h1,h2,h3,h4{margin:0;font-weight:500;line-height:1.15}
 
-/* Mikro-Label und Textlink — die zwei Bausteine dieser Sprache */
+/* Mikro-Label und Textlink â€” die zwei Bausteine dieser Sprache */
 .micro{
   font-size:12.5px;letter-spacing:.13em;text-transform:uppercase;
   font-weight:500;color:var(--ink-2);
@@ -63,6 +63,11 @@ h1,h2,h3,h4{margin:0;font-weight:500;line-height:1.15}
 
 /* ---------- Kampagnen-Hero ---------- */
 .hero{position:relative;background:var(--soft)}
+/* Dunkler Verlauf unten: macht die Schrift auf jedem Foto lesbar,
+   auch wenn dort heller Rasen oder Himmel liegt. */
+.hero::after{content:"";position:absolute;inset:auto 0 0 0;height:55%;
+  background:linear-gradient(transparent,rgba(10,12,15,.62));pointer-events:none}
+.hero-txt{z-index:2}
 .hero img{width:100%;height:min(86vh,760px);object-fit:cover;object-position:50% 35%}
 .hero-txt{
   position:absolute;left:var(--pad);bottom:clamp(30px,5vw,64px);
@@ -136,7 +141,7 @@ h1,h2,h3,h4{margin:0;font-weight:500;line-height:1.15}
 .slot h3{font-size:17px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;margin-bottom:12px}
 .slot p{margin:0 auto;max-width:40ch;font-size:16px;color:var(--ink-2)}
 
-/* Spielzeile, ganz nüchtern */
+/* Spielzeile, ganz nÃ¼chtern */
 .fixtures{border-top:1px solid var(--hair)}
 .fx{display:grid;grid-template-columns:190px 1fr auto;gap:20px;align-items:center;padding:19px 0;border-bottom:1px solid var(--hair);font-size:17px}
 .fx .d{font-size:14px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-2)}
@@ -192,7 +197,7 @@ h1,h2,h3,h4{margin:0;font-weight:500;line-height:1.15}
 .logos a{display:block;width:100%;height:100%}
 .logos a:hover{opacity:.65;transition:opacity .25s ease}
 
-/* ---------- Fuß ---------- */
+/* ---------- FuÃŸ ---------- */
 .foot{border-top:1px solid var(--hair);padding:clamp(38px,5vw,62px) var(--pad) 0}
 .foot-cols{display:grid;grid-template-columns:repeat(4,1fr);gap:30px}
 .foot h4{font-size:14px;letter-spacing:.11em;text-transform:uppercase;font-weight:600;margin-bottom:19px}
