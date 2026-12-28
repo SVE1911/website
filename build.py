@@ -99,8 +99,8 @@ def schreibe_widget_seiten(fb, ziel):
 
 
 STUFEN = [
-    ("premium", "Premium-Partner"),
-    ("partner", "Team-Partner"),
+    ("premium", "Hauptpartner"),
+    ("partner", "Partner"),
     ("bande", "Bandenpartner"),
     ("eintracht100", "Eintracht 100 · Förderpool Jugend"),
     ("", "Partner"),
