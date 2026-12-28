@@ -1,100 +1,41 @@
-{% extends "base.html" %}
-{% block title %}Sportarten | {{ v.name }}{% endblock %}
-{% block canonical %}/sportarten{% endblock %}
-{% block description %}Alle neun Abteilungen mit Trainingszeiten und Ansprechpartnern: {% for s in sportarten %}{{ s.name }}{% if not loop.last %}, {% endif %}{% endfor %}.{% endblock %}
+{% extends "base.html" %} {% block title %}Sportarten | {{ v.name }}{% endblock %} {% block canonical %}/sportarten{% endblock %} {% block description %}Alle neun Abteilungen mit Trainingszeiten und Ansprechpartnern: {% for s in sportarten %}{{ s.name }}{% if not loop.last %}, {% endif %}{% endfor %}.{% endblock %} {% block inhalt %}
+{{ sportarten | length }} Abteilungen
 
-{% block inhalt %}
-<div class="phead">
-  <p class="micro">{{ sportarten | length }} Abteilungen</p>
-  <h1>Sportarten</h1>
-  <p>Von der Kreisliga bis zur Seniorengymnastik. Bei einem Teil der Abteilungen läuft regulärer Spielbetrieb, andere treffen sich nur zum Training – und Volleyball bauen wir gerade wieder auf.</p>
-</div>
+Sportarten
+Von der Kreisliga bis zur Seniorengymnastik. Bei einem Teil der Abteilungen läuft regulärer Spielbetrieb, andere treffen sich nur zum Training – und Volleyball bauen wir gerade wieder auf.
 
-<nav class="chips" aria-label="Zu einer Sportart springen">
-  <div class="chips-in" id="chips">
-    {% for s in sportarten %}
-    <a href="#{{ s.id }}">{{ s.name.split(' · ')[0] }}</a>
-    {% endfor %}
-  </div>
-</nav>
-
+{% for s in sportarten %} {{ s.name.split(' · ')[0] }} {% endfor %}
 {% for s in sportarten %}
-<section class="dep" id="{{ s.id }}">
-  <div class="dep-in">
-    <img src="{{ s.bild }}" alt="{{ s.name }}" loading="lazy">
-    <div>
-      <p class="micro{% if s.status == 'spielbetrieb' %} on{% endif %}">{{ s.status_text }}</p>
-      <h2>{{ s.name }}</h2>
-      <p class="txt">{{ s.text }}</p>
+{{ s.name }}
+{{ s.status_text }}
 
-      {% if s.get('teams') %}
-      <div class="teams">
-        {% for m in s.teams %}
-        <div class="team">
-          <div>
-            <b>{{ m.name }}</b>
-            {% if m.get('trainer') %}<span class="trainer">{{ m.trainer | join(' · ') }}</span>{% endif %}
-          </div>
-          <div class="team-zeiten">
-            {% for z in m.zeiten %}<span>{{ z[0] }} <em>{{ z[1] }}</em></span>{% endfor %}
-          </div>
-        </div>
-        {% endfor %}
-      </div>
-      {% endif %}
+{{ s.name }}
+{{ s.text }}
 
-      <div class="times">
-        {% if s.get('zeiten') %}
-          {% for z in s.zeiten %}
-          <div class="r"><span class="w">{{ z[0] }}</span><span>{{ z[1] }}</span></div>
-          {% endfor %}
-        {% else %}
-          <div class="none">{{ s.get('zeiten_leer_text') or 'Zeiten auf Anfrage' }}</div>
-        {% endif %}
-      </div>
-
-      {% if s.get('kontakt') %}
-      <div class="who">
-        <p class="micro">{{ s.kontakt.rolle }}</p>
-        {% for p in s.kontakt.personen %}
-        <div class="row"><b>{{ p.name }}</b>{% if p.get('telefon') %} · <a href="tel:{{ p.telefon | replace(' ', '') }}">{{ p.telefon }}</a>{% endif %}{% if p.get('mail') %} · <a href="mailto:{{ p.mail }}?subject=Anfrage%20{{ s.name | urlencode }}">{{ p.mail }}</a>{% endif %}</div>
-        {% endfor %}
-      </div>
-      {% endif %}
-
-      <div class="dep-links">
-        <a class="tlink" href="{{ s.link_ziel }}">{{ s.link_text }}</a>
-      </div>
-    </div>
-  </div>
-</section>
+{% if s.get('teams') %}
+{% for m in s.teams %}
+{{ m.name }} {% if m.get('trainer') %}{{ m.trainer | join(' · ') }}{% endif %}
+{% for z in m.zeiten %}{{ z[0] }} {{ z[1] }}{% endfor %}
 {% endfor %}
+{% endif %}
+{% if s.get('zeiten') %} {% for z in s.zeiten %}
+{{ z[0] }}{{ z[1] }}
+{% endfor %} {% else %}
+{{ s.get('zeiten_leer_text') or 'Zeiten auf Anfrage' }}
+{% endif %}
+{% if s.get('kontakt') %}
+{{ s.kontakt.rolle }}
 
-<section class="idea" id="idee">
-  <p class="micro">Noch nicht dabei</p>
-  <h2>Du hast eine andere Idee?</h2>
-  <p>Die Eintracht wird nicht nur durch Fußball bestimmt. Wenn du eine Sportart vermisst, melde dich – wir finden gemeinsam eine Lösung.</p>
-  <a class="btn" href="mailto:{{ v.mail }}?subject=Anfrage%20über%20die%20Website">Kontakt aufnehmen</a>
-</section>
-{% endblock %}
+{% for p in s.kontakt.personen %}
+{{ p.name }}{% if p.get('telefon') %} · {{ p.telefon }}{% endif %}{% if p.get('mail') %} · {{ p.mail }}{% endif %}
+{% endfor %}
+{% endif %}
+{{ s.link_text }}
+{% endfor %}
+Noch nicht dabei
 
-{% block skripte %}
-<script>
-  /* Sprungleiste markiert die sichtbare Abteilung */
-  if ('IntersectionObserver' in window) {
-    var chips = document.getElementById('chips');
-    var map = {};
-    chips.querySelectorAll('a').forEach(function(a){ map[a.getAttribute('href').slice(1)] = a; });
-    var obs = new IntersectionObserver(function(entries){
-      entries.forEach(function(en){
-        var a = map[en.target.id];
-        if (!a || !en.isIntersecting) return;
-        chips.querySelectorAll('a').forEach(function(x){ x.classList.remove('active'); });
-        a.classList.add('active');
-        chips.scrollTo({left: a.offsetLeft - chips.clientWidth/2 + a.clientWidth/2, behavior: 'smooth'});
-      });
-    }, {rootMargin: '-140px 0px -55% 0px'});
-    document.querySelectorAll('section.dep').forEach(function(s){ obs.observe(s); });
-  }
-</script>
-{% endblock %}
+Du hast eine andere Idee?
+Die Eintracht wird nicht nur durch Fußball bestimmt. Wenn du eine Sportart vermisst, melde dich – wir finden gemeinsam eine Lösung.
+
+Kontakt aufnehmen
+{% endblock %} {% block skripte %} {% endblock %}
