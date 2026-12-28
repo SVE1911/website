@@ -311,3 +311,14 @@ html{scroll-padding-top:132px}
   .team{grid-template-columns:1fr;gap:6px}
   .team-zeiten{text-align:left}
 }
+
+/* Rechtstexte: schmale Spalte, ruhige Gliederung */
+.rechtstext{max-width:70ch;padding:0 var(--pad) clamp(50px,7vw,90px)}
+.rechtstext h2{
+  font-size:18px;font-weight:600;letter-spacing:.02em;
+  margin:40px 0 12px;padding-top:22px;border-top:1px solid var(--hair);
+}
+.rechtstext h2:first-child{margin-top:0;padding-top:0;border-top:0}
+.rechtstext p{margin:0 0 16px;color:#3A3A3A}
+.rechtstext a{text-decoration:underline;text-underline-offset:3px}
+.rechtstext .hinweis{font-size:15.5px;color:var(--ink-2)}
