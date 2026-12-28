@@ -209,7 +209,8 @@ def main():
 
     anzahl_widgets = schreibe_widget_seiten(config["fussball_de"], ZIEL)
 
-    seiten = {"index.html": "index", "sportarten.html": "sportarten"}
+    seiten = {"index.html": "index", "sportarten.html": "sportarten",
+              "impressum.html": "impressum", "datenschutz.html": "datenschutz"}
     for datei, kennung in seiten.items():
         html = env.get_template(datei).render(seite=kennung, **gemeinsam)
         (ZIEL / datei).write_text(html, encoding="utf-8")
