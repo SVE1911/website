@@ -1,142 +1,143 @@
 # Partner des Vereins.
 #
-# stufe: premium | partner | bande | eintracht100  (leer = Sammelgruppe)
-# url:   Laut Sponsorenkonzept ist die Verlinkung eine zugesagte Leistung.
-#        Adressen vom Verein geprueft.
+# stufe: premium  = Hauptpartner, erscheinen gross
+#        partner  = alle uebrigen
+#        (bande, eintracht100 sind vorbereitet, falls ihr spaeter feiner
+#         unterscheiden wollt)
 
 - name: Volksbank Börßum-Hornburg eG
   logo: /img/sponsoren/volksbank.webp
   url: "https://www.vbbh.de"
-  stufe: ""
+  stufe: "partner"
 - name: 3B Metallbau
   logo: /img/sponsoren/3b-metallbau.webp
   url: "https://www.3bmetallbau.de/"
-  stufe: ""
+  stufe: "partner"
 - name: ApoCare Häusliche Pflege
   logo: /img/sponsoren/apocare.webp
   url: ""
-  stufe: ""
+  stufe: "partner"
 - name: Auto Engel GmbH
   logo: /img/sponsoren/auto-engel.webp
   url: "https://www.engelauto.de"
-  stufe: ""
+  stufe: "partner"
 - name: tecis · Lars Röver
   logo: /img/sponsoren/tecis.webp
   url: "https://www.tecis.de/"
-  stufe: ""
+  stufe: "partner"
 - name: Autohaus Osterwieck
   logo: /img/sponsoren/autohaus-osterwieck.webp
   url: "https://www.autohaus-osterwieck.de"
-  stufe: ""
+  stufe: "premium"
 - name: BOREK media
   logo: /img/sponsoren/borek.webp
   url: "https://www.borekmedia.de"
-  stufe: ""
+  stufe: "partner"
 - name: Brauner Hirsch Osterwieck
   logo: /img/sponsoren/brauner-hirsch.webp
   url: "https://www.braunerhirsch-osterwieck.de/brauner-hirsch.html"
-  stufe: ""
+  stufe: "partner"
 - name: Elektro Dörge GmbH & Co. KG
   logo: /img/sponsoren/elektro-doerge.webp
   url: "https://www.elektro-doerge.de"
-  stufe: ""
+  stufe: "partner"
 - name: Druckluft Krenge GmbH
   logo: /img/sponsoren/druckluft-krenge.webp
   url: "https://druckluft-krenge.de/"
-  stufe: ""
+  stufe: "partner"
 - name: energieberatungszentrum
   logo: /img/sponsoren/ebz.webp
   url: ""
-  stufe: ""
+  stufe: "partner"
 - name: EDEKA Habermann
   logo: /img/sponsoren/edeka-habermann.webp
   url: "https://www.edeka.de/kaufleute/edeka-habermann/"
-  stufe: ""
+  stufe: "partner"
 - name: Eger Hörakustik
   logo: /img/sponsoren/eger.webp
   url: "https://www.hoergeraete-eger.de/"
-  stufe: ""
+  stufe: "partner"
 - name: Fallstein-Apotheke
   logo: /img/sponsoren/fallstein-apotheke.webp
   url: "https://www.fallstein-apotheke.de/"
-  stufe: ""
+  stufe: "partner"
 - name: GMO
   logo: /img/sponsoren/gmo.webp
   url: "https://www.gmo-gleitlager.de/"
-  stufe: ""
+  stufe: "partner"
 - name: Hahne Spedition
   logo: /img/sponsoren/hahne.webp
   url: "https://www.hahne-spedition.de"
-  stufe: ""
+  stufe: "partner"
 - name: Harzsparkasse
   logo: /img/sponsoren/harzsparkasse.webp
   url: "https://www.harzsparkasse.de"
-  stufe: ""
+  stufe: "premium"
 - name: Industriebau Wernigerode
   logo: /img/sponsoren/industriebau-wernigerode.webp
   url: "https://www.industriebau-wernigerode.de/"
-  stufe: ""
+  stufe: "partner"
 - name: Little Diner
   logo: /img/sponsoren/little-diner.webp
   url: "http://www.littlediner.de/"
-  stufe: ""
+  stufe: "partner"
 - name: Schrader Fahrzeugtechnik Fallstein
   logo: /img/sponsoren/schrader-fahrzeugtechnik.webp
   url: ""
-  stufe: ""
+  stufe: "partner"
 - name: Deutsche Glasfaser
   logo: /img/sponsoren/deutsche-glasfaser.webp
   url: "https://www.deutsche-glasfaser.de"
-  stufe: ""
+  stufe: "partner"
 - name: Eventwerk Osterwieck
   logo: /img/sponsoren/eventwerk.webp
   url: ""
-  stufe: ""
+  stufe: "partner"
 - name: Hasseröder
   logo: /img/sponsoren/hasseroeder.webp
   url: "https://www.hasseroeder.de"
-  stufe: ""
+  stufe: "partner"
 - name: Steuerkanzlei Dirk Klein
   logo: /img/sponsoren/steuerkanzlei-klein.webp
   url: "https://www.steuerkanzlei-dirk-klein.de/"
-  stufe: ""
+  stufe: "partner"
 - name: Ramme Electric Machines GmbH
   logo: /img/sponsoren/ramme.webp
   url: "https://ramme.de/"
-  stufe: ""
+  stufe: "partner"
 - name: MACOVISION
   logo: /img/sponsoren/macovision.webp
   url: "https://maco-vision.com/startseite"
-  stufe: ""
+  stufe: "partner"
 - name: OVB Vermögensberatung
   logo: /img/sponsoren/ovb.webp
   url: "https://www.ovb.de/finanzberater/wernigerode-klaus-menger.html"
-  stufe: ""
+  stufe: "partner"
 - name: ÖSA Versicherungen · Ralf Döppelheuer
   logo: /img/sponsoren/oesa.webp
   url: "https://www.oesa.de"
-  stufe: ""
+  stufe: "partner"
 - name: Rose Sandstrahlen
   logo: /img/sponsoren/rose.webp
   url: "https://www.sandstrahlen-rose.de/"
-  stufe: ""
+  stufe: "partner"
 - name: S&P Innenausbau
   logo: /img/sponsoren/sp-innenausbau.webp
   url: ""
-  stufe: ""
+  stufe: "partner"
 - name: Stark Soul
   logo: /img/sponsoren/stark-soul.webp
   url: "https://www.starksoul.com/"
-  stufe: ""
+  stufe: "partner"
 - name: Wohnungsgesellschaft Osterwieck mbH
   logo: /img/sponsoren/wgo.webp
   url: "https://www.wg-osterwieck.de/"
-  stufe: ""
+  stufe: "partner"
 - name: DIWA Bau GmbH
   logo: /img/sponsoren/diwa-bau.webp
   url: ""
-  stufe: ""
+  stufe: "partner"
 - name: Mobiler Home Service · Michaela Blankenburg
   logo: /img/sponsoren/mobiler-home-service.webp
   url: ""
-  stufe: ""
+  stufe: "partner"
