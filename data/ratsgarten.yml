@@ -6,7 +6,7 @@
 #   bausteine - was bereits abgeschlossen ist
 
 einleitung: >
-  Die Sportanlage Ratsgarten ist die Heimat der Eintracht. Seit 2019 haben
+  Die Sportanlage Ratsgarten ist die Heimat der Eintracht. Seit 2020 haben
   wir sie Schritt für Schritt hergerichtet: mehr Komfort für Zuschauer,
   bessere Bedingungen für die Mannschaften und weniger Arbeit für das
   Ehrenamt. Vieles davon ist in Eigenleistung entstanden.
@@ -15,9 +15,15 @@ eigenleistung:
   titel: In Eigenleistung
   text: >
     Die Arbeiten sind Abschnitt für Abschnitt entstanden, getragen von
-    Mitgliedern, Freunden, Partnern und Sponsoren. Was hier steht ist nur durch
-    die ehrenamtliche Leistung unserer Mitglieder sowie durch die Unterstützung von 
-    Sponsoren möglich.  
+    Mitgliedern, Freunden, Partnern und Sponsoren. Was hier steht, haben
+    wir überwiegend selbst gebaut – an Wochenenden, nach Feierabend und
+    mit Technik aus der Region.
+
+# Bild zum Abschnitt "Was bereits fertig ist"
+bausteine_bild:
+  datei: /img/ratsgarten-luft.jpg
+  alt: Die Sportanlage Ratsgarten aus der Luft
+  text: Der Ratsgarten heute, nach Rasenpflege und neuer Beregnung.
 
 bausteine:
   - titel: Optimierung Rasenplatz
@@ -60,11 +66,16 @@ bausteine:
 # Laufende Vorhaben
 # ---------------------------------------------------------------
 laufend:
+  marke: Gefördert durch LEADER
   titel: Woran wir gerade arbeiten
   text: >
-    Zwei Vorhaben laufen derzeit. Beide werden über das europäische
-    LEADER-Programm gefördert und wären ohne diese Förderung nicht
-    möglich gewesen.
+    Zwei Vorhaben laufen derzeit, beide im Rahmen des europäischen
+    LEADER-Programms. LEADER unterstützt Vorhaben, die das Leben im
+    ländlichen Raum verbessern. Über die Mittel entscheidet nicht eine
+    ferne Behörde, sondern die lokale Aktionsgruppe „Rund um den Huy“,
+    in der Kommunen, Vereine und Unternehmen der Region zusammensitzen.
+    Für einen Verein unserer Größe wären beide Vorhaben ohne diese
+    Förderung nicht zu stemmen gewesen.
   projekte:
     - titel: Sanierung der Sanitäranlagen
       stand: Seit Sommer 2026, Abschluss im Januar 2027
@@ -75,7 +86,10 @@ laufend:
         Seiten vollständig erneuert. Dazu kommt der Austausch der Fenster,
         der den Wärmeverlust deutlich verringert und die Räume heller
         macht. Von den neuen Anlagen profitieren alle Mannschaften des
-        Vereins, dazu Gastvereine und Schiedsrichter.
+        Vereins, dazu Gastvereine und Schiedsrichter. Und weil der Ratsgarten allen
+        Osterwiecker Vereinen offensteht und als Mehrzweckanlage auch für
+        Veranstaltungen wie den Karneval genutzt wird, kommt die Sanierung
+        weit mehr als nur dem Sport zugute.
       # Logos dieses Foerdertopfs. Dateien nach static/img/foerderung/.
       # Gefoerdert aus dem ELER.
       fonds: Europäischer Landwirtschaftsfonds für die Entwicklung des ländlichen Raums (ELER)
