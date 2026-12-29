@@ -1,5 +1,5 @@
 # Inhalte der Seite /verein.
-# Quellen: alte Website, Mitgliedsantrag (Stand Satzung 12.09.2022).
+# Quellen: alte Website, Mitgliedsantrag, Ergänzungen des Vorstands.
 
 geschaeftsstelle:
   strasse: Rudolf-Breitscheid-Allee 15a
@@ -16,15 +16,19 @@ vorstand:
   - name: Bastian Hahmann
     amt: 2. Vorsitzender
     telefon: "0151 15552936"
+    mail: bastian.hahmann@eintracht-osterwieck.de
   - name: Christian Krüger
     amt: 3. Vorsitzender
     telefon: "0176 39852561"
+    mail: christian.krueger@eintracht-osterwieck.de
   - name: Frank Schulze
     amt: Kassenwart
     telefon: "0151 56508567"
+    mail: info@eintracht-osterwieck.de
   - name: Ulf Hahmann
     amt: Schriftführer
     telefon: "0175 5703265"
+    mail: ulf.hahmann@eintracht-osterwieck.de
 
 abteilungsleiter:
   - name: Florian Thaele
@@ -45,7 +49,7 @@ abteilungsleiter:
   - name: Sophie Tietze
     bereich: Tischtennis
     telefon: "0151 10373891"
-    mail: tischtennis@eintracht-osterwieck.de 
+    mail: tischtennis@eintracht-osterwieck.de
   - name: Michael Lange
     bereich: Tischtennis
     telefon: "0151 67827410"
@@ -88,7 +92,7 @@ spielstaetten:
       Die ehemalige Aula wurde 2021 zur Spielstätte der O-Town Bulls umgebaut.
       An acht Boards kann gleichzeitig gespielt werden.
 
-# Die PDF-Dateien muessen nach static/dokumente/ hochgeladen werden.
+# Die PDF-Dateien liegen unter static/dokumente/.
 # Solange eine Datei fehlt, erscheint der Eintrag ohne Link.
 dokumente:
   - titel: Mitgliedsantrag

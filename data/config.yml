@@ -29,6 +29,11 @@ kopfbereich:
 
 # fussball.de-Widgets.
 # Der Code steht NICHT hier, sondern in eigenen Dateien unter data/widgets/.
+# Dort kann er unveraendert hineinkopiert werden, ohne Einrueckungsregeln.
+#
+# Die Reiter erscheinen nur fuer Mannschaften, deren Datei auch Code
+# enthaelt. Leere Dateien werden uebersprungen - es schadet also nichts,
+# hier alle Mannschaften stehen zu haben.
 fussball_de:
   vereinswidget_datei: verein.html
   mannschaften:
@@ -36,9 +41,15 @@ fussball_de:
       datei: herren-1.html
     - name: 2. Herren
       datei: herren-2.html
-    - name: A-Jugend
-      datei: a-jugend.html
+    - name: B-Jugend
+      datei: b-jugend.html
+    - name: C-Jugend
+      datei: c-jugend.html
     - name: D-Jugend
       datei: d-jugend.html
     - name: E-Jugend
       datei: e-jugend.html
+    - name: F-Jugend
+      datei: f-jugend.html
+    - name: G-Jugend
+      datei: g-jugend.html

@@ -29,8 +29,9 @@
   bild: /img/sport/jugendfussball.jpg
   text: >
     Von der G-Jugend bis zur B-Jugend trainieren bei uns sieben Mannschaften.
-    Wer neu anfangen will, kommt einfach zum Training, das erste Mal ist immer
-    unverbindlich. In den Ferien gibt es zusätzlich die Fußballschule.
+    Wer neu anfangen will, kommt einfach zum Training vorbei und macht mit.
+    Eine Anmeldung braucht es dafür nicht. In den Ferien gibt es
+    zusätzlich die Fußballschule.
   # Zeiten für den Rasen, Saison 2026/2027
   teams:
     - name: B-Jugend
