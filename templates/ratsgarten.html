@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% block title %}Projekt Ratsgarten | {{ v.name }}{% endblock %}
+{% block canonical %}/ratsgarten{% endblock %}
+{% block description %}Was wir auf der Sportanlage Ratsgarten gemacht haben: Rasenplatz, Beregnungsanlage, Mähroboter und die Sanierung des Angers.{% endblock %}
+
+{% block inhalt %}
+<div class="phead">
+  <p class="micro on">Seit 2020</p>
+  <h1>Projekt Ratsgarten</h1>
+  <p>{{ einleitung }}</p>
+</div>
+
+<section class="split">
+  <img src="/img/ratsgarten.jpg" alt="Die Tribüne der Sportanlage Ratsgarten mit dem Schriftzug Willkommen im Ratsgarten">
+  <div class="split-txt">
+    <p class="micro on">{{ eigenleistung.titel }}</p>
+    <h2>Abschnitt für Abschnitt</h2>
+    <p>{{ eigenleistung.text }}</p>
+  </div>
+</section>
+
+<section class="sec" id="laufend">
+  <div class="sec-head">
+    <h2>{{ laufend.titel }}</h2>
+  </div>
+  <p class="txt" style="max-width:62ch;margin:0 0 26px">{{ laufend.text }}</p>
+  <div class="teams">
+    {% for pj in laufend.projekte %}
+    <div class="team ort">
+      <div>
+        <b>{{ pj.titel }}</b>
+        <span class="trainer">{{ pj.stand }}</span>
+        <p class="ort-text">{{ pj.text }}</p>
+        {% if pj.get('zusatz') %}<p class="ort-text foerder-traeger">{{ pj.zusatz }}</p>{% endif %}
+
+        {# Foerderhinweis je Projekt - die beiden Vorhaben kommen aus
+           verschiedenen Fonds und haben deshalb eigene Vorgaben. #}
+        {% if pj.get('logos') or pj.get('slogan') or pj.get('slogan_bild') %}
+        <div class="projekt-foerderung">
+          {% if pj.get('slogan_bild') %}
+          <img class="foerder-claim" src="{{ pj.slogan_bild }}" alt="{{ pj.slogan_alt }}">
+          {% elif pj.get('slogan') %}
+          <p class="foerder-slogan-klein">{{ pj.slogan }}</p>
+          {% endif %}
+          {% if pj.get('logos') %}
+          <div class="foerder-logos">
+            {% for l in pj.logos %}
+            <img src="{{ l.datei }}" alt="{{ l.alt }}">
+            {% endfor %}
+          </div>
+          {% endif %}
+          {% if pj.get('fonds') %}<p class="foerder-traeger">{{ pj.fonds }}</p>{% endif %}
+        </div>
+        {% endif %}
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- Pflichtangabe zur Foerderung -->
+<section class="foerder" id="foerderung">
+  <div class="foerder-in">
+    <p class="micro on">{{ foerderung.titel }}</p>
+
+    <p>{{ foerderung.text }}</p>
+    <p class="foerder-traeger">{{ foerderung.traeger }}</p>
+    <a class="tlink" href="{{ foerderung.link_ziel }}" target="_blank" rel="noopener">{{ foerderung.link_text }}</a>
+  </div>
+</section>
+
+<section class="sec" id="bausteine">
+  <div class="sec-head">
+    <h2>Was bereits fertig ist</h2>
+  </div>
+  <div class="teams">
+    {% for b in bausteine %}
+    <div class="team ort">
+      <div>
+        <b>{{ b.titel }}</b>
+        <span class="trainer">{{ b.jahr }}</span>
+        <p class="ort-text">{{ b.text }}</p>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="idea">
+  <p class="micro">Mithelfen</p>
+  <h2>Der Platz gehört uns allen</h2>
+  <p>Vieles entsteht in Eigenleistung. Wer bei einem Arbeitseinsatz mit anpacken oder das Vorhaben als Partner unterstützen möchte, meldet sich einfach.</p>
+  <a class="btn" href="mailto:{{ v.mail }}?subject=Projekt%20Ratsgarten">Kontakt aufnehmen</a>
+</section>
+{% endblock %}
