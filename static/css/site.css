@@ -399,3 +399,9 @@ html{scroll-padding-top:132px}
 .breitbild{margin:0 0 30px}
 .breitbild img{width:100%;height:auto;display:block}
 .breitbild figcaption{margin-top:9px;font-size:14.5px;color:var(--ink-2)}
+
+/* Mailadresse im Klartext - fuer alle, bei denen kein Mailprogramm
+   eingerichtet ist und ein mailto-Link nichts bewirkt. */
+.mail-klartext{margin:16px 0 0;font-size:15.5px;color:var(--ink-2)}
+.mail-klartext a{border-bottom:1px solid var(--hair)}
+.mail-klartext a:hover{border-color:var(--ink)}
