@@ -1,67 +1,184 @@
-{% extends "base.html" %} {% block title %}Verein | {{ v.name }}{% endblock %} {% block canonical %}/verein{% endblock %} {% block description %}Vorstand, Abteilungsleiter, Mitgliedsbeiträge, Spielstätten und Formulare des {{ v.name }}.{% endblock %} {% block inhalt %}
-Seit 1911
+{% extends "base.html" %}
+{% block title %}Verein | {{ v.name }}{% endblock %}
+{% block canonical %}/verein{% endblock %}
+{% block description %}Vorstand, Abteilungsleiter, Mitgliedsbeiträge, Spielstätten und Formulare des {{ v.name }}.{% endblock %}
 
-Der Verein
-Wer die Eintracht führt, was eine Mitgliedschaft kostet, wo wir spielen – und alle Formulare zum Herunterladen.
+{% block inhalt %}
+<div class="phead">
+  <p class="micro">Seit 1911</p>
+  <h1>Der Verein</h1>
+  <p>Wer die Eintracht führt, was eine Mitgliedschaft kostet, wo wir spielen – und alle Formulare zum Herunterladen.</p>
+</div>
 
-Vorstand Abteilungsleiter Mitglied werden Spielstätten Formulare
-Vorstand
+<nav class="chips" aria-label="Zu einem Abschnitt springen">
+  <div class="chips-in" id="chips">
+    <a href="#vorstand">Vorstand</a>
+    <a href="#abteilungen">Abteilungsleiter</a>
+    <a href="#beitraege">Mitglied werden</a>
+    <a href="#spielstaetten">Spielstätten</a>
+    <a href="#dokumente">Formulare</a>
+  </div>
+</nav>
 
-Wer den Verein führt
-Alle Ämter sind ehrenamtlich. Bei Fragen zur Mitgliedschaft, zu Beiträgen oder zum Sponsoring ist der 1. Vorsitzende die richtige Adresse.
+<!-- ===================== VORSTAND ===================== -->
+<section class="dep" id="vorstand">
+  <div class="dep-in">
+    <div>
+      <p class="micro on">Vorstand</p>
+      <h2>Wer den Verein führt</h2>
+      <p class="txt">Alle Ämter sind ehrenamtlich. Bei Fragen zur Mitgliedschaft, zu Beiträgen oder zum Sponsoring ist der 1. Vorsitzende die richtige Adresse.</p>
+    </div>
+    <div>
+      <div class="teams">
+        {% for p in vorstand %}
+        <div class="team">
+          <div>
+            <b>{{ p.name }}</b>
+            <span class="trainer">{{ p.amt }}</span>
+          </div>
+          <div class="team-zeiten">
+            {% if p.get('telefon') %}<span><a href="tel:{{ p.telefon | replace(' ', '') }}">{{ p.telefon }}</a></span>{% endif %}
+            {% if p.get('mail') %}<span><a href="mailto:{{ p.mail }}">{{ p.mail }}</a></span>{% endif %}
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+      <div class="who">
+        <p class="micro">Geschäftsstelle</p>
+        <div class="row">
+          {{ geschaeftsstelle.strasse }}, {{ geschaeftsstelle.ort }}<br>
+          <a href="tel:{{ geschaeftsstelle.telefon | replace(' ', '') }}">{{ geschaeftsstelle.telefon }}</a> ·
+          Sprechzeit {{ geschaeftsstelle.sprechzeit }}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
-{% for p in vorstand %}
-{{ p.name }} {{ p.amt }}
-{% if p.get('telefon') %}{{ p.telefon }}{% endif %} {% if p.get('mail') %}{{ p.mail }}{% endif %}
-{% endfor %}
-Geschäftsstelle
+<!-- ===================== ABTEILUNGSLEITER ===================== -->
+<section class="dep" id="abteilungen">
+  <div class="dep-in">
+    <div>
+      <p class="micro">Abteilungen</p>
+      <h2>Ansprechpartner der Sportarten</h2>
+      <p class="txt">Fragen zu einer bestimmten Sportart beantworten die Abteilungsleiter direkt. Trainingszeiten stehen auf der Seite Sportarten.</p>
+      <div class="dep-links"><a class="tlink" href="/sportarten">Zu den Sportarten</a></div>
+    </div>
+    <div>
+      <div class="teams">
+        {% for p in abteilungsleiter %}
+        <div class="team">
+          <div>
+            <b>{{ p.name }}</b>
+            <span class="trainer">{{ p.bereich }}</span>
+          </div>
+          <div class="team-zeiten">
+            {% if p.get('telefon') %}<span><a href="tel:{{ p.telefon | replace(' ', '') }}">{{ p.telefon }}</a></span>{% endif %}
+            {% if p.get('mail') %}<span><a href="mailto:{{ p.mail }}">{{ p.mail }}</a></span>{% endif %}
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
 
-{{ geschaeftsstelle.strasse }}, {{ geschaeftsstelle.ort }}
-{{ geschaeftsstelle.telefon }} · Sprechzeit {{ geschaeftsstelle.sprechzeit }}
-Abteilungen
+<!-- ===================== BEITRÄGE ===================== -->
+<section class="dep" id="beitraege">
+  <div class="dep-in">
+    <div>
+      <p class="micro on">Mitglied werden</p>
+      <h2>Was eine Mitgliedschaft kostet</h2>
+      <p class="txt">{{ mitgliedsbeitraege.hinweis }}</p>
+      <div class="dep-links">
+        <a class="tlink" href="mailto:{{ v.mail }}?subject=Mitgliedschaft">Fragen zur Mitgliedschaft</a>
+      </div>
+    </div>
+    <div>
+      <div class="times">
+        {% for b in mitgliedsbeitraege.gruppen %}
+        <div class="r"><span class="w">{{ b.gruppe }}</span><span>{{ b.betrag }}</span></div>
+        {% endfor %}
+      </div>
+      <p class="hinweis">Der Mitgliedsantrag steht weiter unten zum Herunterladen bereit. Das erste Training ist immer kostenlos und unverbindlich.</p>
+    </div>
+  </div>
+</section>
 
-Ansprechpartner der Sportarten
-Fragen zu einer bestimmten Sportart beantworten die Abteilungsleiter direkt. Trainingszeiten stehen auf der Seite Sportarten.
+<!-- ===================== SPIELSTÄTTEN ===================== -->
+<section class="dep" id="spielstaetten">
+  <div class="dep-in">
+    <div>
+      <p class="micro">Spielstätten</p>
+      <h2>Wo wir spielen</h2>
+      <p class="txt">Vier Sportstätten, alle in Osterwieck. Die Anlagen bewirtschaften wir in Zusammenarbeit mit der Stadt.</p>
+    </div>
+    <div>
+      <div class="teams">
+        {% for s in spielstaetten %}
+        <div class="team ort">
+          <div>
+            <b>{{ s.name }}</b>
+            <span class="trainer">{{ s.adresse }}</span>
+            <p class="ort-text">{{ s.text }}</p>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
 
-Zu den Sportarten
-{% for p in abteilungsleiter %}
-{{ p.name }} {{ p.bereich }}
-{% if p.get('telefon') %}{{ p.telefon }}{% endif %} {% if p.get('mail') %}{{ p.mail }}{% endif %}
-{% endfor %}
-Mitglied werden
+<!-- ===================== DOKUMENTE ===================== -->
+<section class="dep" id="dokumente">
+  <div class="dep-in">
+    <div>
+      <p class="micro">Formulare</p>
+      <h2>Zum Herunterladen</h2>
+      <p class="txt">Alle Unterlagen als PDF.</p>
+    </div>
+    <div>
+      <div class="teams">
+        {% for d in dokumente %}
+        <div class="team">
+          <div>
+            <b>{{ d.titel }}</b>
+            <span class="trainer">{{ d.text }}</span>
+          </div>
+          <div class="team-zeiten">
+            <span><a href="{{ d.datei }}">PDF öffnen</a></span>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
 
-Was eine Mitgliedschaft kostet
-{{ mitgliedsbeitraege.hinweis }}
+<section class="idea" id="idee">
+  <p class="micro">Mitmachen</p>
+  <h2>Komm einfach vorbei</h2>
+  <p>Das erste Training ist kostenlos und unverbindlich. Schreib uns kurz, um wen es geht, dann nennen wir dir Termin und Ansprechpartner.</p>
+  <a class="btn" href="mailto:{{ v.mail }}?subject=Anfrage%20über%20die%20Website">Kontakt aufnehmen</a>
+</section>
+{% endblock %}
 
-Fragen zur Mitgliedschaft
-{% for b in mitgliedsbeitraege.gruppen %}
-{{ b.gruppe }}{{ b.betrag }}
-{% endfor %}
-Der Mitgliedsantrag steht weiter unten zum Herunterladen bereit. Das erste Training ist immer kostenlos und unverbindlich.
-
-Spielstätten
-
-Wo wir spielen
-Vier Sportstätten, alle in Osterwieck. Die Anlagen bewirtschaften wir in Zusammenarbeit mit der Stadt.
-
-{% for s in spielstaetten %}
-{{ s.name }} {{ s.adresse }}
-{{ s.text }}
-
-{% endfor %}
-Formulare
-
-Zum Herunterladen
-Alle Unterlagen als PDF.
-
-{% for d in dokumente %}
-{{ d.titel }} {{ d.text }}
-PDF öffnen
-{% endfor %}
-Mitmachen
-
-Komm einfach vorbei
-Das erste Training ist kostenlos und unverbindlich. Schreib uns kurz, um wen es geht, dann nennen wir dir Termin und Ansprechpartner.
-
-Kontakt aufnehmen
-{% endblock %} {% block skripte %} {% endblock %}
+{% block skripte %}
+<script>
+  if ('IntersectionObserver' in window) {
+    var chips = document.getElementById('chips');
+    var map = {};
+    chips.querySelectorAll('a').forEach(function(a){ map[a.getAttribute('href').slice(1)] = a; });
+    var obs = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        var a = map[en.target.id];
+        if (!a || !en.isIntersecting) return;
+        chips.querySelectorAll('a').forEach(function(x){ x.classList.remove('active'); });
+        a.classList.add('active');
+        chips.scrollTo({left: a.offsetLeft - chips.clientWidth/2 + a.clientWidth/2, behavior: 'smooth'});
+      });
+    }, {rootMargin: '-140px 0px -55% 0px'});
+    document.querySelectorAll('section.dep').forEach(function(s){ obs.observe(s); });
+  }
+</script>
+{% endblock %}

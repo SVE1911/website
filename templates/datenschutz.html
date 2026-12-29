@@ -1,60 +1,162 @@
-{% extends "base.html" %} {% block title %}Datenschutz | {{ v.name }}{% endblock %} {% block canonical %}/datenschutz{% endblock %} {% block description %}Datenschutzerklärung des {{ v.name }}: Hosting, eingebettete Inhalte und Rechte der betroffenen Personen.{% endblock %} {% block inhalt %}
-Datenschutz
+{% extends "base.html" %}
+{% block title %}Datenschutz | {{ v.name }}{% endblock %}
+{% block canonical %}/datenschutz{% endblock %}
+{% block description %}Datenschutzerklärung des {{ v.name }}: Hosting, eingebettete Inhalte und Rechte der betroffenen Personen.{% endblock %}
 
-Datenschutzerklärung
-Diese Website kommt ohne Cookies, ohne Nutzerkonten und ohne Besucherstatistik aus. Wir erheben keine personenbezogenen Daten, außer in den unten beschriebenen Fällen.
+{% block inhalt %}
+<div class="phead">
+  <p class="micro">Datenschutz</p>
+  <h1>Datenschutzerklärung</h1>
+  <p>Diese Website kommt ohne Cookies, ohne Nutzerkonten und ohne Besucherstatistik aus. Wir erheben keine personenbezogenen Daten, außer in den unten beschriebenen Fällen.</p>
+</div>
 
-1. Verantwortlicher
-{{ v.name }}
-{{ v.strasse }}
-{{ v.ort }}
-E-Mail: {{ v.mail }}
+<div class="rechtstext">
+  <h2>1. Verantwortlicher</h2>
+  <p>
+    {{ v.name }}<br>
+    {{ v.strasse }}<br>
+    {{ v.ort }}<br>
+    E-Mail: <a href="mailto:{{ v.mail }}">{{ v.mail }}</a>
+  </p>
+  <p>
+    Vertreten durch den 1. Vorsitzenden Malte Theuerkauf.
+    Einen Datenschutzbeauftragten müssen wir nicht benennen, da die
+    Voraussetzungen des § 38 BDSG nicht vorliegen.
+  </p>
 
-Vertreten durch den 1. Vorsitzenden Malte Theuerkauf. Einen Datenschutzbeauftragten müssen wir nicht benennen, da die Voraussetzungen des § 38 BDSG nicht vorliegen.
+  <h2>2. Aufruf der Website, Server-Protokolle</h2>
+  <p>
+    Diese Website wird bei der Cloudflare Germany GmbH, Rosental 7,
+    80331 München, gehostet. Beim Aufruf verarbeitet der Hoster technisch
+    notwendige Daten, insbesondere die IP-Adresse, Datum und Uhrzeit des
+    Zugriffs, die aufgerufene Seite, den verweisenden Link sowie Angaben zu
+    Browser und Betriebssystem. Diese Verarbeitung ist für die Auslieferung
+    der Seite und die Abwehr von Angriffen erforderlich.
+  </p>
+  <p>
+    Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Unser berechtigtes
+    Interesse liegt in einem sicheren und zuverlässigen Betrieb der Website.
+    Mit dem Hoster besteht ein Vertrag zur Auftragsverarbeitung nach
+    Art. 28 DSGVO. Eine Verarbeitung in Drittländern, insbesondere den USA,
+    kann nicht ausgeschlossen werden; sie wird auf die Standardvertrags­klauseln
+    der Europäischen Kommission gestützt.
+  </p>
 
-2. Aufruf der Website, Server-Protokolle
-Diese Website wird bei der Cloudflare Germany GmbH, Rosental 7, 80331 München, gehostet. Beim Aufruf verarbeitet der Hoster technisch notwendige Daten, insbesondere die IP-Adresse, Datum und Uhrzeit des Zugriffs, die aufgerufene Seite, den verweisenden Link sowie Angaben zu Browser und Betriebssystem. Diese Verarbeitung ist für die Auslieferung der Seite und die Abwehr von Angriffen erforderlich.
+  <h2>3. Spielpläne und Tabellen von FUSSBALL.DE</h2>
+  <p>
+    Im Bereich „Spiele" binden wir Inhalte des Deutschen Fußball-Bundes
+    (FUSSBALL.DE) ein. Diese werden <strong>nicht automatisch geladen</strong>.
+    Erst wenn Sie die Schaltfläche „Spielplan laden" anklicken, wird eine
+    Verbindung zu den Servern des Anbieters hergestellt und dabei Ihre
+    IP-Adresse dorthin übertragen. Vor diesem Klick findet keinerlei
+    Datenübertragung statt.
+  </p>
+  <p>
+    Rechtsgrundlage ist Ihre Einwilligung nach Art. 6 Abs. 1 lit. a DSGVO,
+    die Sie durch den Klick erteilen. Die Einwilligung gilt für den
+    jeweiligen Seitenaufruf; beim nächsten Besuch werden Sie erneut gefragt.
+    Informationen zur Datenverarbeitung durch den Anbieter finden Sie in
+    dessen Datenschutzerklärung auf fussball.de.
+  </p>
 
-Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Unser berechtigtes Interesse liegt in einem sicheren und zuverlässigen Betrieb der Website. Mit dem Hoster besteht ein Vertrag zur Auftragsverarbeitung nach Art. 28 DSGVO. Eine Verarbeitung in Drittländern, insbesondere den USA, kann nicht ausgeschlossen werden; sie wird auf die Standardvertrags­klauseln der Europäischen Kommission gestützt.
+  <h2>4. Beiträge aus Instagram</h2>
+  <p>
+    Im Bereich „Aktuelles" zeigen wir Beiträge unseres Instagram-Kontos.
+    Diese werden <strong>nicht</strong> von Instagram nachgeladen. Texte und
+    Bilder werden in regelmäßigen Abständen auf unseren eigenen Server
+    kopiert und von dort ausgeliefert. Beim Betrachten der Seite entsteht
+    daher keine Verbindung zu Meta oder Instagram und es werden keine Daten
+    dorthin übertragen.
+  </p>
+  <p>
+    Erst wenn Sie einen Beitrag anklicken und damit zu Instagram wechseln,
+    gelten die Datenschutzbestimmungen der Meta Platforms Ireland Ltd.
+  </p>
 
-3. Spielpläne und Tabellen von FUSSBALL.DE
-Im Bereich „Spiele" binden wir Inhalte des Deutschen Fußball-Bundes (FUSSBALL.DE) ein. Diese werden nicht automatisch geladen. Erst wenn Sie die Schaltfläche „Spielplan laden" anklicken, wird eine Verbindung zu den Servern des Anbieters hergestellt und dabei Ihre IP-Adresse dorthin übertragen. Vor diesem Klick findet keinerlei Datenübertragung statt.
+  <h2>5. Schriftarten</h2>
+  <p>
+    Die verwendete Schriftart wird von unserem eigenen Server ausgeliefert.
+    Es besteht keine Verbindung zu Google Fonts oder anderen externen
+    Anbietern, es werden dabei keine Daten an Dritte übertragen und keine
+    Cookies gesetzt.
+  </p>
 
-Rechtsgrundlage ist Ihre Einwilligung nach Art. 6 Abs. 1 lit. a DSGVO, die Sie durch den Klick erteilen. Die Einwilligung gilt für den jeweiligen Seitenaufruf; beim nächsten Besuch werden Sie erneut gefragt. Informationen zur Datenverarbeitung durch den Anbieter finden Sie in dessen Datenschutzerklärung auf fussball.de.
+  <h2>6. Kontaktaufnahme per E-Mail</h2>
+  <p>
+    Wenn Sie uns schreiben, verarbeiten wir Ihre Angaben ausschließlich zur
+    Bearbeitung Ihrer Anfrage. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b
+    bzw. lit. f DSGVO. Wir löschen die Daten, sobald sie für den Zweck nicht
+    mehr erforderlich sind und keine gesetzlichen Aufbewahrungspflichten
+    entgegenstehen. Ein Kontaktformular gibt es auf dieser Website nicht.
+  </p>
 
-4. Beiträge aus Instagram
-Im Bereich „Aktuelles" zeigen wir Beiträge unseres Instagram-Kontos. Diese werden nicht von Instagram nachgeladen. Texte und Bilder werden in regelmäßigen Abständen auf unseren eigenen Server kopiert und von dort ausgeliefert. Beim Betrachten der Seite entsteht daher keine Verbindung zu Meta oder Instagram und es werden keine Daten dorthin übertragen.
+  <h2>7. Mitgliedschaft und Mitgliederdaten</h2>
+  <p>
+    Wer Mitglied wird, gibt uns im Aufnahmeantrag Name, Anschrift,
+    Geburtsdatum und Geburtsort, Kontaktdaten, die gewählte Abteilung sowie
+    die Bankverbindung für den Einzug des Jahresbeitrags an. Wir verarbeiten
+    diese Daten, um die Mitgliedschaft zu verwalten, Beiträge einzuziehen,
+    den Sportbetrieb zu organisieren und Sie zu informieren.
+  </p>
+  <p>
+    Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, da die Verarbeitung zur
+    Erfüllung des Mitgliedschaftsverhältnisses erforderlich ist, sowie
+    Art. 6 Abs. 1 lit. c DSGVO, soweit uns gesetzliche Aufbewahrungsfristen
+    treffen.
+  </p>
+  <p>
+    Eine Weitergabe erfolgt nur, soweit es für den Sportbetrieb notwendig
+    ist: an den Landessportbund Sachsen-Anhalt e.V. sowie an die zuständigen
+    Fachverbände, etwa den Fußballverband Sachsen-Anhalt und den
+    Kreissportbund Harz, für Mitgliedermeldungen, Spielberechtigungen und
+    den Versicherungsschutz, sowie an die Harzsparkasse zur Ausführung der
+    Lastschrift. Eine Weitergabe zu Werbezwecken findet nicht statt.
+  </p>
+  <p>
+    Die Mitgliederverwaltung führen wir digital mit der Software
+    „WISO MeinVerein“ der Buhl Data Service GmbH, Am Siebertsweiher 3/5,
+    57290 Neunkirchen. Die Daten liegen auf Servern des Anbieters in
+    Deutschland. Mit Buhl besteht ein Vertrag zur Auftragsverarbeitung nach
+    Art. 28 DSGVO. Zugriff haben ausschließlich die Vorstandsmitglieder, die
+    ihn für ihre Aufgabe benötigen.
+  </p>
+  <p>
+    Nach dem Ende der Mitgliedschaft löschen wir die Daten, sobald sie nicht
+    mehr benötigt werden. Steuer- und handelsrechtliche Aufbewahrungsfristen
+    von bis zu zehn Jahren bleiben davon unberührt.
+  </p>
 
-Erst wenn Sie einen Beitrag anklicken und damit zu Instagram wechseln, gelten die Datenschutzbestimmungen der Meta Platforms Ireland Ltd.
+  <h2>8. Fotos</h2>
+  <p>
+    Auf dieser Website veröffentlichen wir Fotos aus dem Vereinsleben.
+    Abgebildete Personen haben der Veröffentlichung zugestimmt;
+    Rechtsgrundlage ist Art. 6 Abs. 1 lit. a DSGVO in Verbindung mit
+    §§ 22, 23 KunstUrhG. Eine erteilte Einwilligung können Sie jederzeit
+    mit Wirkung für die Zukunft widerrufen. Wenden Sie sich dafür formlos
+    an die oben genannte Adresse; wir entfernen das Bild zeitnah.
+  </p>
 
-5. Schriftarten
-Die verwendete Schriftart wird von unserem eigenen Server ausgeliefert. Es besteht keine Verbindung zu Google Fonts oder anderen externen Anbietern, es werden dabei keine Daten an Dritte übertragen und keine Cookies gesetzt.
+  <h2>9. Ihre Rechte</h2>
+  <p>
+    Sie haben das Recht auf Auskunft über die zu Ihrer Person gespeicherten
+    Daten (Art. 15 DSGVO), auf Berichtigung (Art. 16), auf Löschung
+    (Art. 17), auf Einschränkung der Verarbeitung (Art. 18), auf
+    Datenübertragbarkeit (Art. 20) sowie auf Widerspruch gegen eine
+    Verarbeitung auf Grundlage berechtigter Interessen (Art. 21).
+    Erteilte Einwilligungen können Sie jederzeit mit Wirkung für die
+    Zukunft widerrufen.
+  </p>
+  <p>
+    Außerdem haben Sie das Recht, sich bei einer Aufsichtsbehörde zu
+    beschweren. Für uns zuständig ist die Landesbeauftragte für den
+    Datenschutz Sachsen-Anhalt, Leiterstraße 9, 39104 Magdeburg.
+  </p>
 
-6. Kontaktaufnahme per E-Mail
-Wenn Sie uns schreiben, verarbeiten wir Ihre Angaben ausschließlich zur Bearbeitung Ihrer Anfrage. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b bzw. lit. f DSGVO. Wir löschen die Daten, sobald sie für den Zweck nicht mehr erforderlich sind und keine gesetzlichen Aufbewahrungspflichten entgegenstehen. Ein Kontaktformular gibt es auf dieser Website nicht.
-
-7. Mitgliedschaft und Mitgliederdaten
-Wer Mitglied wird, gibt uns im Aufnahmeantrag Name, Anschrift, Geburtsdatum und Geburtsort, Kontaktdaten, die gewählte Abteilung sowie die Bankverbindung für den Einzug des Jahresbeitrags an. Wir verarbeiten diese Daten, um die Mitgliedschaft zu verwalten, Beiträge einzuziehen, den Sportbetrieb zu organisieren und Sie zu informieren.
-
-Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, da die Verarbeitung zur Erfüllung des Mitgliedschaftsverhältnisses erforderlich ist, sowie Art. 6 Abs. 1 lit. c DSGVO, soweit uns gesetzliche Aufbewahrungsfristen treffen.
-
-Eine Weitergabe erfolgt nur, soweit es für den Sportbetrieb notwendig ist: an den Landessportbund Sachsen-Anhalt e.V. sowie an die zuständigen Fachverbände, etwa den Fußballverband Sachsen-Anhalt und den Kreissportbund Harz, für Mitgliedermeldungen, Spielberechtigungen und den Versicherungsschutz, sowie an die Harzsparkasse zur Ausführung der Lastschrift. Eine Weitergabe zu Werbezwecken findet nicht statt.
-
-Die Mitgliederverwaltung führen wir digital mit der Software „WISO MeinVerein“ der Buhl Data Service GmbH, Am Siebertsweiher 3/5, 57290 Neunkirchen. Die Daten liegen auf Servern des Anbieters in Deutschland. Mit Buhl besteht ein Vertrag zur Auftragsverarbeitung nach Art. 28 DSGVO. Zugriff haben ausschließlich die Vorstandsmitglieder, die ihn für ihre Aufgabe benötigen.
-
-Nach dem Ende der Mitgliedschaft löschen wir die Daten, sobald sie nicht mehr benötigt werden. Steuer- und handelsrechtliche Aufbewahrungsfristen von bis zu zehn Jahren bleiben davon unberührt.
-
-8. Fotos
-Auf dieser Website veröffentlichen wir Fotos aus dem Vereinsleben. Abgebildete Personen haben der Veröffentlichung zugestimmt; Rechtsgrundlage ist Art. 6 Abs. 1 lit. a DSGVO in Verbindung mit §§ 22, 23 KunstUrhG. Eine erteilte Einwilligung können Sie jederzeit mit Wirkung für die Zukunft widerrufen. Wenden Sie sich dafür formlos an die oben genannte Adresse; wir entfernen das Bild zeitnah.
-
-9. Ihre Rechte
-Sie haben das Recht auf Auskunft über die zu Ihrer Person gespeicherten Daten (Art. 15 DSGVO), auf Berichtigung (Art. 16), auf Löschung (Art. 17), auf Einschränkung der Verarbeitung (Art. 18), auf Datenübertragbarkeit (Art. 20) sowie auf Widerspruch gegen eine Verarbeitung auf Grundlage berechtigter Interessen (Art. 21). Erteilte Einwilligungen können Sie jederzeit mit Wirkung für die Zukunft widerrufen.
-
-Außerdem haben Sie das Recht, sich bei einer Aufsichtsbehörde zu beschweren. Für uns zuständig ist die Landesbeauftragte für den Datenschutz Sachsen-Anhalt, Leiterstraße 9, 39104 Magdeburg.
-
-10. Änderungen
-Wir passen diese Erklärung an, sobald sich die Technik der Website oder die Rechtslage ändert. Es gilt die hier veröffentlichte Fassung.
-
-Stand: {{ jahr }}
-
+  <h2>10. Änderungen</h2>
+  <p>
+    Wir passen diese Erklärung an, sobald sich die Technik der Website oder
+    die Rechtslage ändert. Es gilt die hier veröffentlichte Fassung.
+  </p>
+  <p class="hinweis">Stand: {{ jahr }}</p>
+</div>
 {% endblock %}

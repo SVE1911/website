@@ -1,58 +1,187 @@
-{% extends "base.html" %} {% block title %}{{ v.name }} | Osterwieck{% endblock %} {% block canonical %}/{% endblock %} {% block inhalt %}
-Sportanlage Ratsgarten in Osterwieck
-{{ kopf.ueberzeile }}
+{% extends "base.html" %}
+{% block title %}{{ v.name }} | Osterwieck{% endblock %}
+{% block canonical %}/{% endblock %}
 
-{{ kopf.titel }}
-{{ kopf.link_text }}
-Unsere Sportarten
-Alle Trainingszeiten
-{% for s in sportarten %} {{ s.name }} {{ s.status_text.split(' · ')[0] }} {{ s.name }} {{ s.kurz }} Ansehen {% endfor %}
-Aktuelles
-Alle Beiträge
-{% if beitraege %}
-{% for p in beitraege %}  {{ p.titel }} {{ p.datum_anzeige }} {% endfor %}
-{% else %}
-Noch keine Beiträge abgerufen
-Sobald der automatische Abruf eingerichtet ist, erscheinen hier die letzten Instagram-Beiträge.
+{% block inhalt %}
+<section class="hero">
+  <img src="{{ kopf.bild }}" alt="Sportanlage Ratsgarten in Osterwieck">
+  <div class="hero-txt">
+    <p class="micro">{{ kopf.ueberzeile }}</p>
+    <h1>{{ kopf.titel }}</h1>
+    <a class="tlink" href="{{ kopf.link_ziel }}">{{ kopf.link_text }}</a>
+  </div>
+</section>
 
-{% endif %}
-Bauarbeiten auf der Sportanlage Ratsgarten
-Projekt Ratsgarten
+<!-- Neun Abteilungen, Quelle: data/sportarten.yml -->
+<section class="sports" id="sportarten">
+  <div class="sports-head">
+    <h2>Unsere Sportarten</h2>
+    <a class="tlink" href="/sportarten">Alle Trainingszeiten</a>
+  </div>
+  <div class="tiles">
+    {% for s in sportarten %}
+    <a class="tile" href="/sportarten#{{ s.id }}">
+      <img src="{{ s.bild }}" alt="{{ s.name }}" loading="lazy">
+      <span class="tile-cap">
+        <span class="st{% if s.status == 'spielbetrieb' %} on{% endif %}">{{ s.status_text.split(' · ')[0] }}</span>
+        <span class="t">{{ s.name }}</span>
+        <span class="s">{{ s.kurz }}</span>
+        <span class="tlink">Ansehen</span>
+      </span>
+    </a>
+    {% endfor %}
+  </div>
+</section>
 
-Wir bauen unseren Platz um
-Gutachten und Wasserversorgung sind erledigt, der Rasenplatz ist gerade in Arbeit. Danach folgen Anger und Kabinen. Alles Abschnitt für Abschnitt, in Eigenleistung und mit Partnern aus der Region.
+<!-- Aktuelles, Quelle: data/instagram.json (automatisch erzeugt) -->
+<section class="sec" id="aktuelles">
+  <div class="sec-head">
+    <h2>Aktuelles</h2>
+    <a class="tlink" href="{{ v.instagram }}">Alle Beiträge</a>
+  </div>
+  {% if beitraege %}
+  <div class="rail">
+    {% for p in beitraege %}
+    <a class="card" href="{{ p.link }}">
+      <img src="{{ p.bild }}" alt="" loading="lazy">
+      <span class="meta">
+        <span class="t">{{ p.titel }}</span>
+        <span class="s">{{ p.datum_anzeige }}</span>
+      </span>
+    </a>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="embed"><div class="embed-in"><b>Noch keine Beiträge abgerufen</b>
+  <p>Sobald der automatische Abruf eingerichtet ist, erscheinen hier die letzten Instagram-Beiträge.</p></div></div>
+  {% endif %}
+</section>
 
-Mehr über den Verein
-Spiele
-Alles auf fussball.de
-Dieses Wochenende · alle Mannschaften zusammen
+<section class="split" id="ratsgarten">
+  <img src="/img/ratsgarten.jpg" alt="Bauarbeiten auf der Sportanlage Ratsgarten" loading="lazy">
+  <div class="split-txt">
+    <p class="micro">Projekt Ratsgarten</p>
+    <h2>Wir bauen unseren Platz um</h2>
+    <p>Gutachten und Wasserversorgung sind erledigt, der Rasenplatz ist gerade in Arbeit. Danach folgen Anger und Kabinen. Alles Abschnitt für Abschnitt, in Eigenleistung und mit Partnern aus der Region.</p>
+    <a class="tlink" href="/verein">Mehr über den Verein</a>
+  </div>
+</section>
 
-Spielplan aller Mannschaften
-Die Daten kommen von fussball.de. Beim Laden wird eine Verbindung dorthin aufgebaut und dabei die IP-Adresse übertragen. Deshalb erst auf Klick.
+<!-- Spiele, Quelle: fussball.de-Widgets aus data/config.yml -->
+<section class="sec" id="fussball">
+  <div class="sec-head">
+    <h2>Spiele</h2>
+    <a class="tlink" href="https://www.fussball.de">Alles auf fussball.de</a>
+  </div>
 
-Spielplan laden
+  <p class="micro" style="margin-bottom:14px">Dieses Wochenende · alle Mannschaften zusammen</p>
+  <div class="embed" id="box-verein" data-url="{{ fb.vereinswidget_url }}">
+    <div class="embed-in">
+      <b>Spielplan aller Mannschaften</b>
+      <p>Die Daten kommen von fussball.de. Beim Laden wird eine Verbindung dorthin aufgebaut und dabei die IP-Adresse übertragen. Deshalb erst auf Klick.</p>
+      <button class="btn-s" data-laden="verein">Spielplan laden</button>
+    </div>
+  </div>
+
 {% if fb.hat_teamwidgets %}
-Einzelne Mannschaft · Spielplan und Tabelle
-
-{% for m in fb.mannschaften %} {{ m.name }} {% endfor %}
-Mannschaft wählen
-Es wird immer nur ein Widget geladen. Das hält die Seite schnell und überträgt nur dann Daten, wenn jemand sie wirklich sehen will.
-
+  <p class="micro" style="margin:34px 0 14px">Einzelne Mannschaft · Spielplan und Tabelle</p>
+  <div class="tabs" role="tablist" aria-label="Mannschaft wählen">
+    {% for m in fb.mannschaften %}
+    <button class="tab" role="tab" aria-selected="false" data-team="{{ m.name }}" data-url="{{ m.url }}">{{ m.name }}</button>
+    {% endfor %}
+  </div>
+  <div class="embed" id="box-team">
+    <div class="embed-in">
+      <b>Mannschaft wählen</b>
+      <p>Es wird immer nur ein Widget geladen. Das hält die Seite schnell und überträgt nur dann Daten, wenn jemand sie wirklich sehen will.</p>
+    </div>
+  </div>
 {% endif %}
-Mitmachen
+</section>
 
-Erst zuschauen, dann mittrainieren
-Das erste Training ist kostenlos und unverbindlich. Schreib uns kurz, um wen es geht, dann nennen wir dir Termin und Ansprechpartner.
+<section class="member" id="mitglied">
+  <p class="micro">Mitmachen</p>
+  <h2>Erst zuschauen, dann mittrainieren</h2>
+  <p>Das erste Training ist kostenlos und unverbindlich. Schreib uns kurz, um wen es geht, dann nennen wir dir Termin und Ansprechpartner.</p>
+  <a class="btn" href="mailto:{{ v.mail }}?subject=Anfrage%20über%20die%20Website">Termin anfragen</a>
+</section>
 
-Termin anfragen
-Partner
-Sponsor werden
-{% for g in sponsorengruppen %} {% if sponsorengruppen | length > 1 %}
-{{ g.titel }}
+<section class="sec" id="partner">
+  <div class="sec-head">
+    <h2>Partner</h2>
+    <a class="tlink" href="mailto:{{ v.mail }}?subject=Sponsoring">Sponsor werden</a>
+  </div>
+  {% for g in sponsorengruppen %}
+  {% if sponsorengruppen | length > 1 %}
+  <p class="micro" style="margin:{% if not loop.first %}38px{% else %}0{% endif %} 0 14px">{{ g.titel }}</p>
+  {% endif %}
+  <div class="logos{% if g.schluessel == 'premium' %} logos--gross{% if g.partner | length <= 2 %} logos--zwei{% endif %}{% endif %}">
+    {% for sp in g.partner %}
+    <div>
+      {% if sp.get('url') %}<a href="{{ sp.url }}" title="{{ sp.name }}" rel="noopener">{% endif %}
+      {% if sp.get('logo') %}<img src="{{ sp.logo }}" alt="{{ sp.name }}" loading="lazy">{% else %}{{ sp.name }}{% endif %}
+      {% if sp.get('url') %}</a>{% endif %}
+    </div>
+    {% endfor %}
+  </div>
+  {% endfor %}
+</section>
+{% endblock %}
 
-{% endif %}
-{% for sp in g.partner %}
-{% if sp.get('url') %}{% endif %} {% if sp.get('logo') %}{{ sp.name }}{% else %}{{ sp.name }}{% endif %} {% if sp.get('url') %}{% endif %}
-{% endfor %}
-{% endfor %}
-{% endblock %} {% block skripte %} {% endblock %}
+{% block skripte %}
+<script>
+  /* fussball.de-Widgets: erst auf Klick, dann als eigene Seite im Rahmen.
+     Der Rahmen liegt auf derselben Domain, deshalb laesst sich seine Hoehe
+     auslesen und mitwachsen. Vor dem Klick geht keine Anfrage an fussball.de. */
+  function hinweis(box, titel, text){
+    box.innerHTML = '<div class="embed-in"><b>' + titel + '</b><p>' + text + '</p></div>';
+  }
+
+  function rahmenLaden(box, url, titel){
+    if (!url) {
+      hinweis(box, titel,
+        'Noch kein Widget-Code hinterlegt. Er wird in die passende Datei unter '
+        + '<code>data/widgets/</code> eingefügt und stammt aus dem Widget-Center '
+        + 'unter next.fussball.de/widgets.');
+      return;
+    }
+    box.innerHTML = '';
+    box.style.padding = '0';
+    var f = document.createElement('iframe');
+    f.src = url;
+    f.title = titel;
+    f.loading = 'lazy';
+    f.style.cssText = 'width:100%;border:0;display:block;height:420px';
+    f.addEventListener('load', function(){
+      function anpassen(){
+        try {
+          var d = f.contentDocument;
+          if (!d || !d.body) return;
+          var h = Math.max(d.body.scrollHeight, d.documentElement.scrollHeight);
+          if (h > 60) f.style.height = (h + 8) + 'px';
+        } catch (e) { /* andere Domain: Hoehe bleibt wie sie ist */ }
+      }
+      anpassen();
+      // Das Widget laedt seine Daten nach, deshalb mehrfach nachmessen
+      var n = 0, timer = setInterval(function(){ anpassen(); if (++n > 20) clearInterval(timer); }, 500);
+    });
+    box.appendChild(f);
+  }
+
+  var boxVerein = document.getElementById('box-verein');
+  boxVerein.addEventListener('click', function(e){
+    if (!e.target.matches('[data-laden]')) return;
+    rahmenLaden(boxVerein, boxVerein.dataset.url, 'Spielplan aller Mannschaften');
+  });
+
+  var boxTeam = document.getElementById('box-team');
+  var tabs = document.querySelectorAll('.tab');
+  tabs.forEach(function(tab){
+    tab.addEventListener('click', function(){
+      tabs.forEach(function(t){ t.setAttribute('aria-selected','false'); });
+      tab.setAttribute('aria-selected','true');
+      rahmenLaden(boxTeam, tab.dataset.url, tab.dataset.team);
+    });
+  });
+</script>
+{% endblock %}
