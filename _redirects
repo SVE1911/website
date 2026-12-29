@@ -1,14 +1,71 @@
-# Cloudflare Pages Weiterleitungen.
-# Die alten Wix-Adressen muessen hier stehen, sonst laufen bestehende Links
-# (Presse, Facebook-Posts, Foerderantraege) ins Leere.
-/kopie-von-weitere-sportaktivitaeten-1   /#aktuelles        301
-/kopie-von-neuer-strategischer-partner   /#ratsgarten       301
-/fussball                                 /#fussball         301
-/o-town-bulls                             /sportarten#darts  301
-/general-4                                /sportarten        301
-/general-7                                /#fussball         301
-/spielstaetten                            /#verein           301
-/verein                                   /#verein           301
-/unsere-sponsoren                         /#verein           301
-/kontakt                                  /#idee             301
-# TODO: restliche alte URLs ergaenzen, Liste steht in der Wix-Seitenverwaltung
+# Weiterleitungen der alten Wix-Adressen auf die neue Seite.
+# Erzeugt aus der Wix-Sitemap. /impressum und /datenschutz brauchen
+# keinen Eintrag, weil es sie auf der neuen Seite unter gleicher
+# Adresse gibt.
+#
+# Adressen mit Umlauten stehen doppelt: einmal wörtlich und einmal
+# prozentkodiert, weil Browser und Suchmaschinen sie unterschiedlich
+# übermitteln.
+
+/fußball                                     /#fussball                     301   # Fußball
+/fu%C3%9Fball                                /#fussball                     301
+
+/kopie-von-1-herren                          /sportarten#fussball-herren    301   # 1. Herren
+
+/kopie-von-2-herren-2                        /sportarten#fussball-herren    301   # 2. Herren
+
+/alte-herren                                 /sportarten#fussball-herren    301   # Alte Herren
+
+/damenmannschaft                             /sportarten#fussball-herren    301   # Damenmannschaft
+
+/team-4                                      /sportarten#fussball-herren    301   # Team-Seite
+
+/general-7                                   /#fussball                     301   # unklar, Fußballbereich
+
+/nachwuchs                                   /sportarten#jugendfussball     301   # Nachwuchs
+
+/fussballschule                              /sportarten#jugendfussball     301   # Fußballschule
+
+/kopie-von-fußball-ferien-schule             /sportarten#jugendfussball     301   # Ferienschule
+/kopie-von-fu%C3%9Fball-ferien-schule        /sportarten#jugendfussball     301
+
+/kopie-von-fußball-ferien-schule-2           /sportarten#jugendfussball     301   # Ferienschule 2
+/kopie-von-fu%C3%9Fball-ferien-schule-2      /sportarten#jugendfussball     301
+
+/o-town-bulls                                /sportarten#darts              301   # Darts
+
+/general-4                                   /sportarten                    301   # Weitere Sportaktivitäten
+
+/kopie-von-weitere-sportaktivitäten          /sportarten                    301   # Weitere Sportaktivitäten
+/kopie-von-weitere-sportaktivit%C3%A4ten     /sportarten                    301
+
+/kopie-von-weitere-sportaktivitäten-1        /sportarten                    301   # Weitere Sportaktivitäten
+/kopie-von-weitere-sportaktivit%C3%A4ten-1   /sportarten                    301
+
+/news-1                                      /#aktuelles                    301   # Aktuelles
+
+/kopie-von-aktuelles-new                     /#aktuelles                    301   # Aktuelles
+
+/kopie-von-cut-cat-2-übernimmt               /#aktuelles                    301   # Meldung
+/kopie-von-cut-cat-2-%C3%BCbernimmt          /#aktuelles                    301
+
+/kopie-von-neuer-strategischer-partner       /#aktuelles                    301   # Meldung
+
+/kopie-von-optimierung-rasenplatz-rats       /#ratsgarten                   301   # Rasenplatz
+
+/kopie-von-wasser-für-den-ratsgarten         /#ratsgarten                   301   # Wasser Ratsgarten
+/kopie-von-wasser-f%C3%BCr-den-ratsgarten    /#ratsgarten                   301
+
+/verein                                      /#verein                       301   # Verein
+
+/unsere-sponsoren                            /#verein                       301   # Sponsoren
+
+/fanartikel                                  /#verein                       301   # Fanartikel
+
+/service                                     /#verein                       301   # Service
+
+/spielstätten                                /#verein                       301   # Spielstätten
+/spielst%C3%A4tten                           /#verein                       301
+
+/kontakt                                     /#mitglied                     301   # Kontakt
+
