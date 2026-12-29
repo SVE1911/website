@@ -1,0 +1,149 @@
+# Inhalte der Seite /ratsgarten.
+# Quelle: die vier Projektseiten der alten Website (Stand 2021).
+#
+# Die Seite hat zwei Teile:
+#   laufend   - die beiden LEADER-gefoerderten Vorhaben
+#   bausteine - was bereits abgeschlossen ist
+
+einleitung: >
+  Die Sportanlage Ratsgarten ist die Heimat der Eintracht. Seit 2020 haben
+  wir sie Schritt für Schritt hergerichtet: mehr Komfort für Zuschauer,
+  bessere Bedingungen für die Mannschaften und weniger Arbeit für das
+  Ehrenamt. Vieles davon ist in Eigenleistung entstanden.
+
+eigenleistung:
+  titel: In Eigenleistung
+  text: >
+    Die Arbeiten sind Abschnitt für Abschnitt entstanden, getragen von
+    Mitgliedern, Freunden, Partnern und Sponsoren. Was hier steht, haben
+    wir überwiegend selbst gebaut – an Wochenenden, nach Feierabend und
+    mit Technik aus der Region.
+
+bausteine:
+  - titel: Optimierung Rasenplatz
+    jahr: 2021
+    text: >
+      Der Rasenplatz hat eine Verjüngungskur bekommen: Sand eingebracht,
+      die Anlage insgesamt hergerichtet. Für die Zuschauer entstand eine
+      Stehplatztribüne mit 120 überdachten Plätzen, dazu eine digitale
+      Anzeigetafel für Spielstand und Spielzeit.
+
+  - titel: Wasser für den Ratsgarten
+    jahr: 2021
+    text: >
+      Eine automatische Beregnungsanlage ersetzt das alte Verfahren, bei dem
+      Feuerwehrschläuche über den ganzen Platz verlegt und die Sprenger von
+      Hand umgestellt werden mussten. Das spart Zeit und Personal, vor allem
+      aber wird der Platz gleichmäßig bewässert. Das verbessert seinen
+      Zustand und seine Belastbarkeit dauerhaft.
+
+  - titel: Cut Cat 2 übernimmt
+    jahr: 2021
+    text: >
+      Ein Rasenmähroboter mäht den Platz täglich und entlastet das Ehrenamt
+      spürbar. Was vorher viele Stunden im Jahr gekostet hat, läuft jetzt
+      nebenher.
+
+  - titel: Update für den Anger
+    jahr: 2020
+    text: >
+      Der Platz Anger wurde im Sommer 2020 mit erheblichem Aufwand saniert
+      und ist seitdem wieder bespielbar. Weil er als einziger Platz über
+      Flutlicht verfügt, ist er in der dunklen Jahreszeit unverzichtbar.
+      Dazu kamen eine Barriere, die in der Landesklasse Voraussetzung für
+      Punktspiele ist, sowie zwei Zufahrtstore, die nicht verschlossen
+      werden und dem Rettungsdienst jederzeit die Zufahrt erlauben. Das
+      Flutlicht wurde auf LED umgerüstet und senkt die Energiekosten
+      deutlich.
+
+# ---------------------------------------------------------------
+# Laufende Vorhaben
+# ---------------------------------------------------------------
+laufend:
+  titel: Woran wir gerade arbeiten
+  text: >
+    Zwei Vorhaben laufen derzeit. Beide werden über das europäische
+    LEADER-Programm gefördert und wären ohne diese Förderung nicht
+    möglich gewesen.
+  projekte:
+    - titel: Sanierung der Sanitäranlagen
+      stand: Seit Sommer 2026, Abschluss im Januar 2027
+      text: >
+        Die Damen- und Herrentoiletten werden modernisiert, die Duschräume
+        für Damen und Herren vollständig erneuert. Dazu kommt der Austausch
+        der Fenster.
+      # Logos dieses Foerdertopfs. Dateien nach static/img/foerderung/.
+      # Gefoerdert aus dem ELER.
+      fonds: Europäischer Landwirtschaftsfonds für die Entwicklung des ländlichen Raums (ELER)
+      slogan_bild: /img/foerderung/eler-slogan.jpg
+      slogan_alt: Hier investiert Europa in die ländlichen Gebiete.
+      logos:
+        - datei: /img/foerderung/eler-signet-paar.jpg
+          alt: Land Sachsen-Anhalt und Europäische Union, Europäischer Landwirtschaftsfonds für die Entwicklung des ländlichen Raums
+      zusatz: ""
+
+    - titel: Modernisierung der Sportanlage
+      stand: Laufzeit bis Juni 2028
+      text: >
+        Auf dem Gelände entsteht ein Multifunktionsplatz. Außerdem werden
+        die Laufbahn, die Weitsprunganlage und die Kugelstoßanlage
+        ertüchtigt.
+      # Gefoerdert aus dem EFRE. Signet-Paar: Landeslogo + EU-Emblem
+      # + Hinweis "Kofinanziert von der Europaeischen Union".
+      # Download: eufonds.sachsen-anhalt.de -> Kommunikationspflichten.
+      fonds: Europäischer Fonds für regionale Entwicklung (EFRE)
+      # Der Hinweis steht im Signet selbst, deshalb kein zusaetzlicher Text.
+      slogan: ""
+      logos:
+        - datei: /img/foerderung/efre-signet-paar.jpg
+          alt: Land Sachsen-Anhalt, kofinanziert von der Europäischen Union
+      zusatz: ""
+
+# ---------------------------------------------------------------
+# Foerderhinweis
+# ---------------------------------------------------------------
+# PFLICHTANGABE. Den genauen Wortlaut und die Logodateien bitte bei der
+# LAG "Rund um den Huy" oder der Bewilligungsbehoerde erfragen - die
+# Vorgaben sind verbindlich und koennen sich je Foerderperiode und
+# Foerdertopf unterscheiden.
+#
+# FONDS: EFRE (Europaeischer Fonds fuer regionale Entwicklung),
+# Foerderperiode 2021-2027 - NICHT ELER.
+#
+# Zu verwenden ist das SIGNET-PAAR:
+#   Landeslogo Sachsen-Anhalt + Emblem der Europaeischen Union
+#   + ausgeschriebener Hinweis "Kofinanziert von der Europaeischen Union"
+#
+# Download: eufonds.sachsen-anhalt.de, Bereich EFRE/JTF bzw.
+# fondsuebergreifende Informationen -> Kommunikationspflichten.
+# Massgeblich ist der Leitfaden der Investitionsbank Sachsen-Anhalt
+# "Vorschriften zu Informations- und Kommunikationsmassnahmen".
+#
+# Wichtig:
+#   - Emblem nicht veraendern, nicht mit anderen Elementen verschmelzen
+#   - Hinweis ausgeschrieben neben oder unter dem Emblem
+#   - Mindesthoehe des EU-Emblems 1 cm
+#   - weitere Logos duerfen nicht groesser sein als das EU-Logo
+#
+# So wird ein Logo eingetragen (Beispiel):
+#   logos:
+#     - datei: /img/foerderung/signet-paar.png
+#       alt: Kofinanziert von der Europäischen Union und dem Land Sachsen-Anhalt
+foerderung:
+  titel: Gefördert durch LEADER
+  # Gefoerdert aus dem EFRE (nicht ELER!), Foerderperiode 2021-2027.
+  # Vorgeschrieben ist das Signet-Paar aus Landeslogo, EU-Emblem und
+  # dem ausgeschriebenen Hinweis. Ein Hinweis auf den Fonds entfaellt.
+  # Bei Vollfinanzierung hiesse es "Finanziert von der Europaeischen Union".
+
+  text: >
+    Beide Vorhaben werden im Rahmen des LEADER-Ansatzes gefördert,
+    vermittelt über die lokale Aktionsgruppe „Rund um den Huy“. Sie
+    stammen aus zwei verschiedenen europäischen Fonds, deshalb steht der
+    Förderhinweis jeweils direkt beim Projekt.
+  traeger: >
+    Europäische Union · Land Sachsen-Anhalt · LAG Rund um den Huy
+  link_text: Lokale Aktionsgruppe Rund um den Huy
+  link_ziel: https://rund-um-den-huy.de/
+  # Die Logos stehen bei den einzelnen Projekten, weil es zwei
+  # verschiedene Foerdertoepfe sind.
