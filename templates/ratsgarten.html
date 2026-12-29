@@ -20,10 +20,14 @@
 </section>
 
 <section class="sec" id="laufend">
-  <div class="sec-head">
+  <p class="micro on">{{ laufend.marke }}</p>
+  <div class="sec-head" style="margin:10px 0 18px">
     <h2>{{ laufend.titel }}</h2>
   </div>
-  <p class="txt" style="max-width:62ch;margin:0 0 26px">{{ laufend.text }}</p>
+  <p class="txt" style="max-width:64ch;margin:0 0 14px">{{ laufend.text }}</p>
+  <p style="margin:0 0 30px">
+    <a class="tlink" href="{{ foerderung.link_ziel }}" target="_blank" rel="noopener">{{ foerderung.link_text }}</a>
+  </p>
   <div class="teams">
     {% for pj in laufend.projekte %}
     <div class="projekt">
@@ -58,17 +62,6 @@
   </div>
 </section>
 
-<!-- Pflichtangabe zur Foerderung -->
-<section class="foerder" id="foerderung">
-  <div class="foerder-in">
-    <p class="micro on">{{ foerderung.titel }}</p>
-
-    <p>{{ foerderung.text }}</p>
-    <p class="foerder-traeger">{{ foerderung.traeger }}</p>
-    <a class="tlink" href="{{ foerderung.link_ziel }}" target="_blank" rel="noopener">{{ foerderung.link_text }}</a>
-  </div>
-</section>
-
 {% if plan is defined and plan %}
 <section class="sec" id="plan" style="padding-top:0">
   <div class="sec-head">
@@ -86,6 +79,12 @@
   <div class="sec-head">
     <h2>Was bereits fertig ist</h2>
   </div>
+  {% if bausteine_bild is defined and bausteine_bild %}
+  <figure class="breitbild">
+    <img src="{{ bausteine_bild.datei }}" alt="{{ bausteine_bild.alt }}">
+    <figcaption>{{ bausteine_bild.text }}</figcaption>
+  </figure>
+  {% endif %}
   <div class="teams">
     {% for b in bausteine %}
     <div class="team ort">
