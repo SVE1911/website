@@ -172,6 +172,7 @@ def main():
         m["widget"] = lade_widget(m.get("datei"))
     sportarten = lade_yaml("sportarten.yml")
     sponsoren = lade_yaml("sponsoren.yml")
+    verein = lade_yaml("verein.yml")
     beitraege = lade_instagram()
 
     probleme = pruefe(sportarten)
@@ -197,6 +198,7 @@ def main():
         "fb": config["fussball_de"],
         "sportarten": sportarten,
         "sponsoren": sponsoren,
+        **verein,
         "sponsorengruppen": gruppieren(sponsoren),
         "beitraege": beitraege,
         "jahr": datetime.now().year,
@@ -210,7 +212,8 @@ def main():
     anzahl_widgets = schreibe_widget_seiten(config["fussball_de"], ZIEL)
 
     seiten = {"index.html": "index", "sportarten.html": "sportarten",
-              "impressum.html": "impressum", "datenschutz.html": "datenschutz"}
+              "impressum.html": "impressum", "datenschutz.html": "datenschutz",
+              "verein.html": "verein"}
     for datei, kennung in seiten.items():
         html = env.get_template(datei).render(seite=kennung, **gemeinsam)
         (ZIEL / datei).write_text(html, encoding="utf-8")
@@ -230,7 +233,7 @@ def main():
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + "".join(
             f"  <url><loc>{BASIS_URL}{p}</loc><lastmod>{heute}</lastmod></url>\n"
-            for p in ("/", "/sportarten")
+            for p in ("/", "/sportarten", "/verein")
         )
         + "</urlset>\n",
         encoding="utf-8",
