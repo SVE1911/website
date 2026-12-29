@@ -1,0 +1,105 @@
+# Inhalte der Seite /verein.
+# Quellen: alte Website, Mitgliedsantrag (Stand Satzung 12.09.2022).
+
+geschaeftsstelle:
+  strasse: Rudolf-Breitscheid-Allee 15a
+  ort: 38835 Osterwieck
+  zusatz: Sportbüro
+  telefon: "039421 72301"
+  sprechzeit: Dienstag, 17:00 – 18:00 Uhr
+
+vorstand:
+  - name: Malte Theuerkauf
+    amt: 1. Vorsitzender
+    telefon: "0151 52515033"
+    mail: malte.theuerkauf@eintracht-osterwieck.de
+  - name: Bastian Hahmann
+    amt: 2. Vorsitzender
+    telefon: "0151 15552936"
+  - name: Christian Krüger
+    amt: 3. Vorsitzender
+    telefon: "0176 39852561"
+  - name: Frank Schulze
+    amt: Kassenwart
+    telefon: "0151 56508567"
+  - name: Ulf Hahmann
+    amt: Schriftführer
+    telefon: "0175 5703265"
+
+abteilungsleiter:
+  - name: Florian Thaele
+    bereich: Nachwuchs
+    telefon: "0151 50616314"
+    mail: nachwuchs@eintracht-osterwieck.de
+  - name: Ralf Hartmann
+    bereich: Handball
+    telefon: "0175 2412729"
+    mail: ralfhartmann321@gmail.com
+  - name: Andrea Höpfner
+    bereich: Rehasport
+    telefon: "0174 3912672"
+    mail: hoepfner_andrea@t-online.de
+  - name: Marco Lipke
+    bereich: Schach
+    mail: info@eintracht-osterwieck.de
+  - name: Sophie Tietze
+    bereich: Tischtennis
+    telefon: "0151 10373891"
+    mail: tischtennis@eintracht-osterwieck.de 
+  - name: Michael Lange
+    bereich: Tischtennis
+    telefon: "0151 67827410"
+  - name: Lutz Leupold
+    bereich: Volleyball
+    telefon: "0179 6639609"
+    mail: info@fallstein-apotheke.de
+
+mitgliedsbeitraege:
+  hinweis: Jahresbeitrag, Einzug per Lastschrift. Ein Austritt muss bis zum
+    30. November schriftlich beim Vorstand erklärt werden.
+  gruppen:
+    - gruppe: Aktive Mitglieder
+      betrag: 120 € im Jahr
+    - gruppe: Kinder und Jugendliche bis 20 Jahre
+      betrag: 75 € im Jahr
+    - gruppe: Passive Mitglieder, Rentner, Unterstützer
+      betrag: 50 € im Jahr
+
+spielstaetten:
+  - name: Sportplatz Ratsgarten
+    adresse: Rudolf-Breitscheid-Allee 15, 38835 Osterwieck
+    text: >
+      Hauptspielfeld der Fußballer. Naturrasen mit Tribüne, digitaler Anzeige
+      und Laufbahn, dazu ein Calisthenics-Park und eine Weitsprunganlage.
+      Platz für rund 2.500 Zuschauer, davon 120 überdachte Sitzplätze.
+  - name: Sportplatz Anger
+    adresse: Rudolf-Breitscheid-Allee 15, 38835 Osterwieck
+    text: >
+      Zweites Spiel- und Trainingsfeld mit LED-Flutlichtanlage von 2021 und
+      einem Basketballfreiplatz. Rund 2.000 Stehplätze.
+  - name: Sporthalle Ratsgarten
+    adresse: Rudolf-Breitscheid-Allee 15, 38835 Osterwieck
+    text: >
+      Multifunktionshalle, gemeinsam mit den Schulen der Stadt genutzt. Hier
+      finden alle Hallensportarten statt. Etwa 200 Zuschauerplätze.
+  - name: Stephani-Schule
+    adresse: Stephanikirchhof 11, 38835 Osterwieck
+    text: >
+      Die ehemalige Aula wurde 2021 zur Spielstätte der O-Town Bulls umgebaut.
+      An acht Boards kann gleichzeitig gespielt werden.
+
+# Die PDF-Dateien muessen nach static/dokumente/ hochgeladen werden.
+# Solange eine Datei fehlt, erscheint der Eintrag ohne Link.
+dokumente:
+  - titel: Mitgliedsantrag
+    datei: /dokumente/mitgliedsantrag.pdf
+    text: Ausfüllen, unterschreiben und bei einem Vorstandsmitglied abgeben.
+  - titel: Satzung
+    datei: /dokumente/satzung.pdf
+    text: Fassung vom 24. März 2025.
+  - titel: Antrag auf Fahrtkostenerstattung
+    datei: /dokumente/fahrtkosten.pdf
+    text: Für Trainer und Betreuer.
+  - titel: Stadionordnung
+    datei: /dokumente/stadionordnung.pdf
+    text: Gilt auf der gesamten Sportanlage.
