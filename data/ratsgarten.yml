@@ -6,8 +6,8 @@
 #   bausteine - was bereits abgeschlossen ist
 
 einleitung: >
-  Die Sportanlage Ratsgarten ist die Heimat der Eintracht. Seit 2020 haben
-  wir sie Schritt für Schritt hergerichtet: mehr Komfort für Zuschauer,
+  Die Sportanlage Ratsgarten ist die Heimat der Eintracht. Seit jeher wurde 
+  sie Schritt für Schritt hergerichtet: mehr Komfort für Zuschauer,
   bessere Bedingungen für die Mannschaften und weniger Arbeit für das
   Ehrenamt. Vieles davon ist in Eigenleistung entstanden.
 
@@ -16,15 +16,14 @@ eigenleistung:
   text: >
     Die Arbeiten sind Abschnitt für Abschnitt entstanden, getragen von
     Mitgliedern, Freunden, Partnern und Sponsoren. Was hier steht, haben
-    wir überwiegend selbst gebaut – an Wochenenden, nach Feierabend und
-    mit Technik aus der Region.
+    wir mit viel Engagement, Sponsoren und Eigenleistung möglich gemacht. 
 
 bausteine:
   - titel: Optimierung Rasenplatz
     jahr: 2021
     text: >
       Der Rasenplatz hat eine Verjüngungskur bekommen: Sand eingebracht,
-      die Anlage insgesamt hergerichtet. Für die Zuschauer entstand eine
+      die Anlage hergerichtet. Für die Zuschauer entstand eine
       Stehplatztribüne mit 120 überdachten Plätzen, dazu eine digitale
       Anzeigetafel für Spielstand und Spielzeit.
 
@@ -69,9 +68,13 @@ laufend:
     - titel: Sanierung der Sanitäranlagen
       stand: Seit Sommer 2026, Abschluss im Januar 2027
       text: >
-        Die Damen- und Herrentoiletten werden modernisiert, die Duschräume
-        für Damen und Herren vollständig erneuert. Dazu kommt der Austausch
-        der Fenster.
+        Toiletten und Duschen sind das, was Gastmannschaften von einem
+        Sportplatz als Erstes und als Letztes sehen. Die Damen- und
+        Herrentoiletten werden modernisiert, die Duschräume für beide
+        Seiten vollständig erneuert. Dazu kommt der Austausch der Fenster,
+        der den Wärmeverlust deutlich verringert und die Räume heller
+        macht. Von den neuen Anlagen profitieren alle Mannschaften des
+        Vereins, dazu Gastvereine und Schiedsrichter.
       # Logos dieses Foerdertopfs. Dateien nach static/img/foerderung/.
       # Gefoerdert aus dem ELER.
       fonds: Europäischer Landwirtschaftsfonds für die Entwicklung des ländlichen Raums (ELER)
@@ -85,9 +88,18 @@ laufend:
     - titel: Modernisierung der Sportanlage
       stand: Laufzeit bis Juni 2028
       text: >
-        Auf dem Gelände entsteht ein Multifunktionsplatz. Außerdem werden
-        die Laufbahn, die Weitsprunganlage und die Kugelstoßanlage
-        ertüchtigt.
+        Neben dem Großspielfeld entsteht ein Kunstrasenplatz mit Flutlicht.
+        Er lässt sich das ganze Jahr über bespielen, auch wenn der Rasen
+        geschont werden muss oder früh dunkel wird – und gibt dem
+        Nachwuchs damit verlässliche Trainingszeiten. Rund um das
+        Großspielfeld entstehen eine Rundlaufbahn und eine Sprintbahn mit
+        Kunststoffbelag, dazu eine neue Weitsprunganlage und ein
+        Kugelstoßring. Damit wird der Ratsgarten wieder zu einer Anlage,
+        auf der nicht nur Fußball stattfinden kann.
+      # Nur zur internen Dokumentation, bewusst NICHT im Text:
+      # Lageplan 22.10.2026, Grossspielfeld 91 x 61 m mit Beregnung,
+      # Kleinspielfeld 45 x 27 m netto, Rundlaufbahn 333 m,
+      # Sprintbahn 100 m. Planung Maasberg-ING, Calbe (Saale).
       # Gefoerdert aus dem EFRE. Signet-Paar: Landeslogo + EU-Emblem
       # + Hinweis "Kofinanziert von der Europaeischen Union".
       # Download: eufonds.sachsen-anhalt.de -> Kommunikationspflichten.
@@ -147,3 +159,16 @@ foerderung:
   link_ziel: https://rund-um-den-huy.de/
   # Die Logos stehen bei den einzelnen Projekten, weil es zwei
   # verschiedene Foerdertoepfe sind.
+
+# ---------------------------------------------------------------
+# Lageplan
+# ---------------------------------------------------------------
+plan:
+  bild: /img/ratsgarten-plan.jpg
+  gross: /img/ratsgarten-plan-gross.jpg
+  titel: So soll es aussehen
+  text: >
+    Der Lageplan zeigt den Stand der Entwurfsplanung vom Oktober 2026:
+    das Großspielfeld, die Rundlaufbahn, den neuen Kunstrasenplatz sowie
+    Weitsprung- und Kugelstoßanlage.
+  quelle: Entwurfsplanung Maasberg-ING, Calbe (Saale), Stand 22. Oktober 2026
