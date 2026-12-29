@@ -340,3 +340,35 @@ html{scroll-padding-top:132px}
 /* Spielstaetten: Fliesstext unter dem Namen */
 .team.ort{grid-template-columns:1fr}
 .ort-text{margin:8px 0 0;font-size:16px;color:var(--ink-2);max-width:60ch}
+
+/* Foerderhinweis: deutlich sichtbar, wie es die Auflagen verlangen */
+.foerder{background:var(--soft);padding:clamp(34px,5vw,60px) var(--pad);
+  border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
+.foerder-in{max-width:70ch}
+.foerder-slogan{font-size:clamp(1.25rem,2.2vw,1.65rem);font-weight:500;
+  margin:12px 0 18px;letter-spacing:-.01em}
+.foerder-in p{margin:0 0 14px;color:#3A3A3A}
+.foerder-traeger{font-size:15.5px;color:var(--ink-2)}
+.foerder-logos{display:flex;flex-wrap:wrap;gap:26px;align-items:center;
+  margin:22px 0 24px}
+.foerder-logos img{height:62px;width:auto}
+@media (max-width:560px){.foerder-logos img{height:48px}}
+
+/* Foerder-Signets: weisser Grund, damit die gelieferten JPG-Dateien
+   sauber stehen. Das Emblem selbst wird nicht veraendert. */
+.foerder-claim{height:auto;max-width:min(100%,420px);margin:10px 0 18px}
+.foerder-logos{background:#fff;padding:16px 20px;display:inline-flex;
+  flex-wrap:wrap;gap:24px;align-items:center;margin:16px 0 4px}
+.foerder-logos img{height:62px;width:auto}
+@media (max-width:560px){
+  .foerder-logos{padding:12px 14px;gap:14px}
+  .foerder-logos img{height:46px}
+}
+
+/* Foerderhinweis innerhalb einer Projektkarte */
+.projekt-foerderung{margin-top:18px;padding-top:16px;border-top:1px solid var(--hair)}
+.foerder-slogan-klein{
+  font-size:17px;font-weight:500;color:var(--ink);margin:0 0 10px;letter-spacing:-.005em;
+}
+.projekt-foerderung .foerder-claim{max-width:min(100%,340px);margin:0 0 12px}
+.projekt-foerderung .foerder-traeger{margin:10px 0 0;font-size:14.5px}
