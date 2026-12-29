@@ -173,6 +173,7 @@ def main():
     sportarten = lade_yaml("sportarten.yml")
     sponsoren = lade_yaml("sponsoren.yml")
     verein = lade_yaml("verein.yml")
+    ratsgarten = lade_yaml("ratsgarten.yml")
     beitraege = lade_instagram()
 
     probleme = pruefe(sportarten)
@@ -199,6 +200,7 @@ def main():
         "sportarten": sportarten,
         "sponsoren": sponsoren,
         **verein,
+        **ratsgarten,
         "sponsorengruppen": gruppieren(sponsoren),
         "beitraege": beitraege,
         "jahr": datetime.now().year,
@@ -213,7 +215,8 @@ def main():
 
     seiten = {"index.html": "index", "sportarten.html": "sportarten",
               "impressum.html": "impressum", "datenschutz.html": "datenschutz",
-              "verein.html": "verein"}
+              "verein.html": "verein",
+              "ratsgarten.html": "ratsgarten"}
     for datei, kennung in seiten.items():
         html = env.get_template(datei).render(seite=kennung, **gemeinsam)
         (ZIEL / datei).write_text(html, encoding="utf-8")
@@ -233,7 +236,7 @@ def main():
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + "".join(
             f"  <url><loc>{BASIS_URL}{p}</loc><lastmod>{heute}</lastmod></url>\n"
-            for p in ("/", "/sportarten", "/verein")
+            for p in ("/", "/sportarten", "/verein", "/ratsgarten")
         )
         + "</urlset>\n",
         encoding="utf-8",
