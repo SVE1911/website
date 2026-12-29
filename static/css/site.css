@@ -390,6 +390,12 @@ html{scroll-padding-top:132px}
 }
 
 /* Lageplan: heller Rahmen, anklickbar fuer die grosse Fassung */
-.planbild{display:block;border:1px solid var(--hair);background:#fff}
+.planbild{display:block;border:1px solid var(--hair);background:#fff;
+  max-width:720px}
 .planbild img{width:100%;height:auto;display:block}
 .planbild:hover{border-color:var(--ink-2)}
+
+/* Breitbild als Auflockerung innerhalb eines Abschnitts */
+.breitbild{margin:0 0 30px}
+.breitbild img{width:100%;height:auto;display:block}
+.breitbild figcaption{margin-top:9px;font-size:14.5px;color:var(--ink-2)}
