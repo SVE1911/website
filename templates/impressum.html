@@ -1,93 +1,43 @@
-{% extends "base.html" %}
-{% block title %}Impressum | {{ v.name }}{% endblock %}
-{% block canonical %}/impressum{% endblock %}
-{% block description %}Impressum und Anbieterkennzeichnung des {{ v.name }}.{% endblock %}
+{% extends "base.html" %} {% block title %}Impressum | {{ v.name }}{% endblock %} {% block canonical %}/impressum{% endblock %} {% block description %}Impressum und Anbieterkennzeichnung des {{ v.name }}.{% endblock %} {% block inhalt %}
+Pflichtangaben
 
-{% block inhalt %}
-<div class="phead">
-  <p class="micro">Pflichtangaben</p>
-  <h1>Impressum</h1>
-</div>
+Impressum
+Angaben gemäß § 5 DDG
+{{ v.name }}
+{{ v.strasse }}
+{{ v.ort }}
 
-<div class="rechtstext">
-  <h2>Angaben gemäß § 5 DDG</h2>
-  <p>
-    {{ v.name }}<br>
-    {{ v.strasse }}<br>
-    {{ v.ort }}
-  </p>
+Vertreten durch
+Malte Theuerkauf, 1. Vorsitzender
+Bastian Hahmann, 2. Vorsitzender
+Frank Schulze, Kassenwart
 
-  <h2>Vertreten durch</h2>
-  <p>
-    Malte Theuerkauf, 1. Vorsitzender<br>
-    Bastian Hahmann, 2. Vorsitzender<br>
-    Frank Schulze, Kassenwart
-  </p>
-  <p class="hinweis">
-    Vorstand im Sinne des § 26 BGB.
-  </p>
+Vorstand im Sinne des § 26 BGB.
 
-  <h2>Registereintrag</h2>
-  <p>
-    Eingetragen im Vereinsregister des Amtsgerichts Stendal<br>
-    Registernummer: VR 37160
-  </p>
+Registereintrag
+Eingetragen im Vereinsregister des Amtsgerichts Stendal
+Registernummer: VR 37106
 
-  <h2>Kontakt</h2>
-  <p>
-    E-Mail: <a href="mailto:{{ v.mail }}">{{ v.mail }}</a>
-  </p>
+Kontakt
+E-Mail: {{ v.mail }}
 
-  <h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
-  <p>
-    Malte Theuerkauf<br>
-    {{ v.strasse }}<br>
-    {{ v.ort }}
-  </p>
+Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV
+Malte Theuerkauf
+{{ v.strasse }}
+{{ v.ort }}
 
-  <h2>Haftung für Inhalte</h2>
-  <p>
-    Als Diensteanbieter sind wir für eigene Inhalte auf diesen Seiten nach
-    den allgemeinen Gesetzen verantwortlich. Wir sind jedoch nicht
-    verpflichtet, übermittelte oder gespeicherte fremde Informationen zu
-    überwachen oder nach Umständen zu forschen, die auf eine rechtswidrige
-    Tätigkeit hinweisen. Verpflichtungen zur Entfernung oder Sperrung der
-    Nutzung von Informationen nach den allgemeinen Gesetzen bleiben hiervon
-    unberührt. Eine diesbezügliche Haftung ist erst ab dem Zeitpunkt der
-    Kenntnis einer konkreten Rechtsverletzung möglich. Bei Bekanntwerden
-    entsprechender Rechtsverletzungen entfernen wir diese Inhalte umgehend.
-  </p>
+Haftung für Inhalte
+Als Diensteanbieter sind wir für eigene Inhalte auf diesen Seiten nach den allgemeinen Gesetzen verantwortlich. Wir sind jedoch nicht verpflichtet, übermittelte oder gespeicherte fremde Informationen zu überwachen oder nach Umständen zu forschen, die auf eine rechtswidrige Tätigkeit hinweisen. Verpflichtungen zur Entfernung oder Sperrung der Nutzung von Informationen nach den allgemeinen Gesetzen bleiben hiervon unberührt. Eine diesbezügliche Haftung ist erst ab dem Zeitpunkt der Kenntnis einer konkreten Rechtsverletzung möglich. Bei Bekanntwerden entsprechender Rechtsverletzungen entfernen wir diese Inhalte umgehend.
 
-  <h2>Haftung für Links</h2>
-  <p>
-    Unser Angebot enthält Links zu externen Websites Dritter, auf deren
-    Inhalte wir keinen Einfluss haben. Für die Inhalte der verlinkten Seiten
-    ist stets der jeweilige Anbieter verantwortlich. Die verlinkten Seiten
-    wurden zum Zeitpunkt der Verlinkung auf mögliche Rechtsverstöße geprüft;
-    rechtswidrige Inhalte waren nicht erkennbar. Eine dauerhafte inhaltliche
-    Kontrolle ohne konkrete Anhaltspunkte einer Rechtsverletzung ist nicht
-    zumutbar. Bei Bekanntwerden von Rechtsverletzungen entfernen wir
-    derartige Links umgehend.
-  </p>
+Haftung für Links
+Unser Angebot enthält Links zu externen Websites Dritter, auf deren Inhalte wir keinen Einfluss haben. Für die Inhalte der verlinkten Seiten ist stets der jeweilige Anbieter verantwortlich. Die verlinkten Seiten wurden zum Zeitpunkt der Verlinkung auf mögliche Rechtsverstöße geprüft; rechtswidrige Inhalte waren nicht erkennbar. Eine dauerhafte inhaltliche Kontrolle ohne konkrete Anhaltspunkte einer Rechtsverletzung ist nicht zumutbar. Bei Bekanntwerden von Rechtsverletzungen entfernen wir derartige Links umgehend.
 
-  <h2>Urheberrecht</h2>
-  <p>
-    Die durch den Verein erstellten Inhalte und Werke auf diesen Seiten
-    unterliegen dem deutschen Urheberrecht. Beiträge Dritter sind als solche
-    gekennzeichnet. Vervielfältigung, Bearbeitung und Verbreitung außerhalb
-    der Grenzen des Urheberrechts bedürfen unserer schriftlichen Zustimmung.
-    Downloads und Kopien dieser Seite sind für den privaten, nicht
-    kommerziellen Gebrauch gestattet.
-  </p>
-  <p>
-    Die Nachweise zu verwendeten Bildern Dritter führen wir in der Datei
-    BILDNACHWEISE.md im Quellcode der Website.
-  </p>
+Urheberrecht
+Die durch den Verein erstellten Inhalte und Werke auf diesen Seiten unterliegen dem deutschen Urheberrecht. Beiträge Dritter sind als solche gekennzeichnet. Vervielfältigung, Bearbeitung und Verbreitung außerhalb der Grenzen des Urheberrechts bedürfen unserer schriftlichen Zustimmung. Downloads und Kopien dieser Seite sind für den privaten, nicht kommerziellen Gebrauch gestattet.
 
-  <h2>Streitschlichtung</h2>
-  <p>
-    Wir sind nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren
-    vor einer Verbraucherschlichtungsstelle teilzunehmen.
-  </p>
-</div>
+Die Nachweise zu verwendeten Bildern Dritter führen wir in der Datei BILDNACHWEISE.md im Quellcode der Website.
+
+Streitschlichtung
+Wir sind nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.
+
 {% endblock %}
