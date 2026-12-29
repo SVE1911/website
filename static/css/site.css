@@ -405,3 +405,27 @@ html{scroll-padding-top:132px}
 .mail-klartext{margin:16px 0 0;font-size:15.5px;color:var(--ink-2)}
 .mail-klartext a{border-bottom:1px solid var(--hair)}
 .mail-klartext a:hover{border-color:var(--ink)}
+
+/* ---------- Mobil: nichts darf ueber den Rand laufen ---------- */
+
+/* Signets duerfen schrumpfen, statt die Seite breiter zu machen */
+.foerder-logos{max-width:100%}
+.foerder-logos img{max-width:100%;object-fit:contain}
+@media (max-width:620px){
+  .foerder-logos img{height:auto;width:100%;max-width:300px}
+  .foerder-claim{max-width:100%}
+}
+
+/* lange Mailadressen umbrechen lassen */
+.mail-klartext a,.who .row a,.team-zeiten a,.rechtstext a{overflow-wrap:anywhere}
+
+/* Sponsorenraster auf sehr schmalen Geraeten zweispaltig */
+@media (max-width:430px){
+  .logos{grid-template-columns:repeat(2,1fr)}
+  .logos--gross,.logos--zwei{grid-template-columns:1fr}
+}
+
+/* Lageplan: auf dem Handy volle Breite, sonst begrenzt */
+@media (max-width:760px){
+  .planbild{max-width:100%}
+}
