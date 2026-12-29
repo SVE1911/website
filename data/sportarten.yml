@@ -8,8 +8,8 @@
 - id: fussball-herren
   name: Fußball Herren
   status: spielbetrieb
-  status_text: Spielbetrieb · Kreisliga und Kreisklasse
-  kurz: 1. und 2. Herren, Kreisliga und Kreisklasse
+  status_text: Spielbetrieb · Landesliga Nord und Harzoberliga
+  kurz: 1. Herren in der Landesliga Nord, 2. Herren in der Harzoberliga
   bild: /img/sport/fussball-herren.jpg
   text: >
     Fußball begeistert die meisten unserer Mitglieder. Mit der ersten und
@@ -150,7 +150,7 @@
         telefon: "0175 2412729"
         mail: ralfhartmann321@gmail.com
   link_text: Mitmachen
-  link_ziel: "mailto:info@eintracht-osterwieck.de?subject=Anfrage%20Handball"
+  link_ziel: "mailto:ralfhartmann321@gmail.com?subject=Anfrage%20Handball"
 
 - id: rehasport
   name: Rehasport
@@ -173,13 +173,13 @@
         telefon: "0174 3912672"
         mail: hoepfner_andrea@t-online.de
   link_text: Kurs anfragen
-  link_ziel: "mailto:info@eintracht-osterwieck.de?subject=Anfrage%20Rehasport"
+  link_ziel: "mailto:hoepfner_andrea@t-online.de?subject=Anfrage%20Rehasport"
 
 - id: rentnersport
-  name: Rentnersport
+  name: Seniorengymnastik
   status: kurse
   status_text: Kurse · drei Angebote
-  kurz: Seniorengymnastik und Turnen, Montag bis Mittwoch
+  kurz: Gymnastik und Turnen, Montag bis Mittwoch
   bild: /img/sport/rentnersport.jpg
   text: >
     Unsere erfahrenen Sportler bilden ein wichtiges Rückgrat des Vereins.
@@ -189,7 +189,7 @@
     - ["Dienstag 17:00 – 18:00", Turnen]
     - ["Mittwoch 16:45 – 17:45", Seniorengymnastik I]
   link_text: Kontakt aufnehmen
-  link_ziel: "mailto:info@eintracht-osterwieck.de?subject=Anfrage%20Rentnersport"
+  link_ziel: "mailto:info@eintracht-osterwieck.de?subject=Anfrage%20Seniorengymnastik"
 
 - id: volleyball
   name: Volleyball
@@ -201,7 +201,8 @@
     Volleyball stand in den vergangenen Jahren nicht auf der Agenda. Wir sind
     aber bestrebt, hier wieder die Möglichkeit zur sportlichen Beteiligung zu
     bieten. Wer mithelfen will, ist genau richtig.
-  zeiten: []
+  zeiten:
+    - [Mittwoch, "20:30 – 22:00"]
   zeiten_leer_text: Noch keine festen Trainingszeiten
   kontakt:
     rolle: Ansprechpartner
@@ -210,4 +211,4 @@
         telefon: "0179 6639609"
         mail: info@fallstein-apotheke.de
   link_text: Beim Neustart dabei sein
-  link_ziel: "mailto:info@eintracht-osterwieck.de?subject=Anfrage%20Volleyball"
+  link_ziel: "mailto:info@fallstein-apotheke.de?subject=Anfrage%20Volleyball"
