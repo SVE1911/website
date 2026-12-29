@@ -64,23 +64,33 @@
         - [Montag, "16:30 – 17:30"]
         - [Mittwoch, "16:30 – 17:30"]
   link_text: Probetraining anfragen
-  link_ziel: "#idee"
+  link_ziel: "mailto:nachwuchs@eintracht-osterwieck.de?subject=Anfrage%20Nachwuchs"
 
 - id: darts
   name: Darts · O-Town Bulls
   status: spielbetrieb
-  status_text: Spielbetrieb · O-Town Bulls
-  kurz: Ligabetrieb und offene Abende im Vereinsheim
+  status_text: Spielbetrieb · BBDV und freie Turniere
+  kurz: Acht Boards in der Alten Stephani-Schule
   bild: /img/sport/darts.jpg
   text: >
-    Unsere Dartabteilung spielt als O-Town Bulls im Ligabetrieb. Wer
-    hineinschnuppern möchte, ist bei den offenen Abenden im Vereinsheim
-    willkommen.
+    Die O-Town Bulls wurden 2019 gegründet und zählen heute über zwanzig
+    aktive und passive Mitglieder. In der Alten Stephani-Schule stehen acht
+    Boards bereit, an denen gleichzeitig gespielt werden kann. Wir messen
+    uns im Spielbetrieb des BBDV und bei freien Turnieren. Gespielt wird
+    in der Alten Stephani-Schule am Stephanikirchhof 11.
   zeiten:
-    - [Trainingszeiten, "TODO ergänzen"]
-    - [Wo, "Vereinsheim Ratsgarten"]
-  link_text: Zur Abteilung
-  link_ziel: "#idee"
+    - [Training, "Mittwoch ab 19:00"]
+  kontakt:
+    rolle: Ansprechpartner
+    personen:
+      - name: Robert Wüstemann, Abteilungsleiter
+        telefon: "0170 3117540"
+      - name: Thomas Kilian, Teamcaptain
+        telefon: "0151 50682567"
+      - name: Jörg Lindemann, Teamcaptain
+        telefon: "0179 4338337"
+  link_text: Mitspielen
+  link_ziel: "mailto:info@eintracht-osterwieck.de?subject=Darts%20bei%20den%20O-Town%20Bulls"
 
 - id: tischtennis
   name: Tischtennis
@@ -102,7 +112,7 @@
       - name: Michael Lange
         telefon: "0151 67827410"
   link_text: Mitspielen
-  link_ziel: "#idee"
+  link_ziel: "mailto:tischtennis@eintracht-osterwieck.de?subject=Anfrage%20Tischtennis"
 
 - id: schach
   name: Schach
@@ -120,7 +130,7 @@
       - name: Marco Lipke
         mail: info@eintracht-osterwieck.de
   link_text: Mitspielen
-  link_ziel: "#idee"
+  link_ziel: "mailto:info@eintracht-osterwieck.de?subject=Anfrage%20Schach"
 
 - id: handball
   name: Handball
@@ -140,7 +150,7 @@
         telefon: "0175 2412729"
         mail: ralfhartmann321@gmail.com
   link_text: Mitmachen
-  link_ziel: "#idee"
+  link_ziel: "mailto:info@eintracht-osterwieck.de?subject=Anfrage%20Handball"
 
 - id: rehasport
   name: Rehasport
@@ -163,7 +173,7 @@
         telefon: "0174 3912672"
         mail: hoepfner_andrea@t-online.de
   link_text: Kurs anfragen
-  link_ziel: "#idee"
+  link_ziel: "mailto:info@eintracht-osterwieck.de?subject=Anfrage%20Rehasport"
 
 - id: rentnersport
   name: Rentnersport
@@ -179,7 +189,7 @@
     - ["Dienstag 17:00 – 18:00", Turnen]
     - ["Mittwoch 16:45 – 17:45", Seniorengymnastik I]
   link_text: Kontakt aufnehmen
-  link_ziel: "#idee"
+  link_ziel: "mailto:info@eintracht-osterwieck.de?subject=Anfrage%20Rentnersport"
 
 - id: volleyball
   name: Volleyball
@@ -200,4 +210,4 @@
         telefon: "0179 6639609"
         mail: info@fallstein-apotheke.de
   link_text: Beim Neustart dabei sein
-  link_ziel: "#idee"
+  link_ziel: "mailto:info@eintracht-osterwieck.de?subject=Anfrage%20Volleyball"
