@@ -65,6 +65,10 @@
       <div class="dep-links">
         <a class="tlink" href="{{ s.link_ziel }}">{{ s.link_text }}</a>
       </div>
+      {% if s.link_ziel.startswith('mailto:') %}
+      {% set adresse = s.link_ziel[7:].split('?')[0] %}
+      <p class="mail-klartext">oder schreib an <a href="mailto:{{ adresse }}">{{ adresse }}</a></p>
+      {% endif %}
     </div>
   </div>
 </section>
@@ -75,6 +79,7 @@
   <h2>Du hast eine andere Idee?</h2>
   <p>Die Eintracht wird nicht nur durch Fußball bestimmt. Wenn du eine Sportart vermisst, melde dich – wir finden gemeinsam eine Lösung.</p>
   <a class="btn" href="mailto:{{ v.mail }}?subject=Anfrage%20über%20die%20Website">Kontakt aufnehmen</a>
+  <p class="mail-klartext">oder schreib an <a href="mailto:{{ v.mail }}">{{ v.mail }}</a></p>
 </section>
 {% endblock %}
 
