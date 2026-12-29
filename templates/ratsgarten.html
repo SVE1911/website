@@ -26,33 +26,33 @@
   <p class="txt" style="max-width:62ch;margin:0 0 26px">{{ laufend.text }}</p>
   <div class="teams">
     {% for pj in laufend.projekte %}
-    <div class="team ort">
-      <div>
+    <div class="projekt">
+      <div class="projekt-text">
         <b>{{ pj.titel }}</b>
         <span class="trainer">{{ pj.stand }}</span>
         <p class="ort-text">{{ pj.text }}</p>
         {% if pj.get('zusatz') %}<p class="ort-text foerder-traeger">{{ pj.zusatz }}</p>{% endif %}
+      </div>
 
-        {# Foerderhinweis je Projekt - die beiden Vorhaben kommen aus
-           verschiedenen Fonds und haben deshalb eigene Vorgaben. #}
-        {% if pj.get('logos') or pj.get('slogan') or pj.get('slogan_bild') %}
-        <div class="projekt-foerderung">
-          {% if pj.get('slogan_bild') %}
-          <img class="foerder-claim" src="{{ pj.slogan_bild }}" alt="{{ pj.slogan_alt }}">
-          {% elif pj.get('slogan') %}
-          <p class="foerder-slogan-klein">{{ pj.slogan }}</p>
-          {% endif %}
-          {% if pj.get('logos') %}
-          <div class="foerder-logos">
-            {% for l in pj.logos %}
-            <img src="{{ l.datei }}" alt="{{ l.alt }}">
-            {% endfor %}
-          </div>
-          {% endif %}
-          {% if pj.get('fonds') %}<p class="foerder-traeger">{{ pj.fonds }}</p>{% endif %}
+      {# Foerderhinweis rechts daneben - die beiden Vorhaben kommen aus
+         verschiedenen Fonds und haben deshalb eigene Vorgaben. #}
+      {% if pj.get('logos') or pj.get('slogan') or pj.get('slogan_bild') %}
+      <div class="projekt-foerderung">
+        {% if pj.get('slogan_bild') %}
+        <img class="foerder-claim" src="{{ pj.slogan_bild }}" alt="{{ pj.slogan_alt }}">
+        {% elif pj.get('slogan') %}
+        <p class="foerder-slogan-klein">{{ pj.slogan }}</p>
+        {% endif %}
+        {% if pj.get('logos') %}
+        <div class="foerder-logos">
+          {% for l in pj.logos %}
+          <img src="{{ l.datei }}" alt="{{ l.alt }}">
+          {% endfor %}
         </div>
         {% endif %}
+        {% if pj.get('fonds') %}<p class="foerder-traeger">{{ pj.fonds }}</p>{% endif %}
       </div>
+      {% endif %}
     </div>
     {% endfor %}
   </div>
@@ -68,6 +68,19 @@
     <a class="tlink" href="{{ foerderung.link_ziel }}" target="_blank" rel="noopener">{{ foerderung.link_text }}</a>
   </div>
 </section>
+
+{% if plan is defined and plan %}
+<section class="sec" id="plan" style="padding-top:0">
+  <div class="sec-head">
+    <h2>{{ plan.titel }}</h2>
+  </div>
+  <p class="txt" style="max-width:62ch;margin:0 0 22px">{{ plan.text }}</p>
+  <a href="{{ plan.gross }}" target="_blank" rel="noopener" class="planbild">
+    <img src="{{ plan.bild }}" alt="Lageplan der Sportanlage Ratsgarten mit Großspielfeld, Rundlaufbahn, Kleinspielfeld, Weitsprung- und Kugelstoßanlage">
+  </a>
+  <p class="hinweis">{{ plan.quelle }} · Zum Vergrößern anklicken</p>
+</section>
+{% endif %}
 
 <section class="sec" id="bausteine">
   <div class="sec-head">
