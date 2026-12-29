@@ -336,3 +336,7 @@ html{scroll-padding-top:132px}
 .rechtstext p{margin:0 0 16px;color:#3A3A3A}
 .rechtstext a{text-decoration:underline;text-underline-offset:3px}
 .rechtstext .hinweis{font-size:15.5px;color:var(--ink-2)}
+
+/* Spielstaetten: Fliesstext unter dem Namen */
+.team.ort{grid-template-columns:1fr}
+.ort-text{margin:8px 0 0;font-size:16px;color:var(--ink-2);max-width:60ch}
