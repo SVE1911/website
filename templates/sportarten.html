@@ -65,7 +65,12 @@
       <div class="dep-links">
         <a class="tlink" href="{{ s.link_ziel }}">{{ s.link_text }}</a>
       </div>
-      {% if s.link_ziel.startswith('mailto:') %}
+      {# Die Adresse nur im Klartext nennen, wenn in der Kontaktbox
+         darueber nicht schon eine Mailadresse steht - sonst stuenden
+         zwei verschiedene Adressen untereinander. #}
+      {% set hat_kontaktmail = s.get('kontakt') and s.kontakt.personen
+                               | selectattr('mail', 'defined') | list | length > 0 %}
+      {% if s.link_ziel.startswith('mailto:') and not hat_kontaktmail %}
       {% set adresse = s.link_ziel[7:].split('?')[0] %}
       <p class="mail-klartext">oder schreib an <a href="mailto:{{ adresse }}">{{ adresse }}</a></p>
       {% endif %}
