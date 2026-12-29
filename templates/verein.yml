@@ -1,0 +1,67 @@
+{% extends "base.html" %} {% block title %}Verein | {{ v.name }}{% endblock %} {% block canonical %}/verein{% endblock %} {% block description %}Vorstand, Abteilungsleiter, Mitgliedsbeiträge, Spielstätten und Formulare des {{ v.name }}.{% endblock %} {% block inhalt %}
+Seit 1911
+
+Der Verein
+Wer die Eintracht führt, was eine Mitgliedschaft kostet, wo wir spielen – und alle Formulare zum Herunterladen.
+
+Vorstand Abteilungsleiter Mitglied werden Spielstätten Formulare
+Vorstand
+
+Wer den Verein führt
+Alle Ämter sind ehrenamtlich. Bei Fragen zur Mitgliedschaft, zu Beiträgen oder zum Sponsoring ist der 1. Vorsitzende die richtige Adresse.
+
+{% for p in vorstand %}
+{{ p.name }} {{ p.amt }}
+{% if p.get('telefon') %}{{ p.telefon }}{% endif %} {% if p.get('mail') %}{{ p.mail }}{% endif %}
+{% endfor %}
+Geschäftsstelle
+
+{{ geschaeftsstelle.strasse }}, {{ geschaeftsstelle.ort }}
+{{ geschaeftsstelle.telefon }} · Sprechzeit {{ geschaeftsstelle.sprechzeit }}
+Abteilungen
+
+Ansprechpartner der Sportarten
+Fragen zu einer bestimmten Sportart beantworten die Abteilungsleiter direkt. Trainingszeiten stehen auf der Seite Sportarten.
+
+Zu den Sportarten
+{% for p in abteilungsleiter %}
+{{ p.name }} {{ p.bereich }}
+{% if p.get('telefon') %}{{ p.telefon }}{% endif %} {% if p.get('mail') %}{{ p.mail }}{% endif %}
+{% endfor %}
+Mitglied werden
+
+Was eine Mitgliedschaft kostet
+{{ mitgliedsbeitraege.hinweis }}
+
+Fragen zur Mitgliedschaft
+{% for b in mitgliedsbeitraege.gruppen %}
+{{ b.gruppe }}{{ b.betrag }}
+{% endfor %}
+Der Mitgliedsantrag steht weiter unten zum Herunterladen bereit. Das erste Training ist immer kostenlos und unverbindlich.
+
+Spielstätten
+
+Wo wir spielen
+Vier Sportstätten, alle in Osterwieck. Die Anlagen bewirtschaften wir in Zusammenarbeit mit der Stadt.
+
+{% for s in spielstaetten %}
+{{ s.name }} {{ s.adresse }}
+{{ s.text }}
+
+{% endfor %}
+Formulare
+
+Zum Herunterladen
+Alle Unterlagen als PDF.
+
+{% for d in dokumente %}
+{{ d.titel }} {{ d.text }}
+PDF öffnen
+{% endfor %}
+Mitmachen
+
+Komm einfach vorbei
+Das erste Training ist kostenlos und unverbindlich. Schreib uns kurz, um wen es geht, dann nennen wir dir Termin und Ansprechpartner.
+
+Kontakt aufnehmen
+{% endblock %} {% block skripte %} {% endblock %}
