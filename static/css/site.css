@@ -372,3 +372,24 @@ html{scroll-padding-top:132px}
 }
 .projekt-foerderung .foerder-claim{max-width:min(100%,340px);margin:0 0 12px}
 .projekt-foerderung .foerder-traeger{margin:10px 0 0;font-size:14.5px}
+
+/* Laufende Projekte: Beschreibung links, Foerderhinweis rechts */
+.projekt{
+  display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);
+  gap:clamp(22px,3.5vw,54px);align-items:start;
+  padding:26px 0;border-bottom:1px solid var(--hair);
+}
+.projekt:first-child{border-top:1px solid var(--hair)}
+.projekt-text b{font-weight:500;font-size:19px;display:block}
+.projekt-text .trainer{display:block;font-size:14.5px;color:var(--ink-2);margin-top:3px}
+.projekt-text .ort-text{margin:12px 0 0;font-size:16.5px;color:#3A3A3A;max-width:58ch}
+.projekt .projekt-foerderung{margin:0;padding:0;border:0}
+.projekt .foerder-logos{margin:0 0 10px}
+@media (max-width:860px){
+  .projekt{grid-template-columns:1fr;gap:18px}
+}
+
+/* Lageplan: heller Rahmen, anklickbar fuer die grosse Fassung */
+.planbild{display:block;border:1px solid var(--hair);background:#fff}
+.planbild img{width:100%;height:auto;display:block}
+.planbild:hover{border-color:var(--ink-2)}
