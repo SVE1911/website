@@ -43,6 +43,10 @@
       </div>
       {% endif %}
 
+      {# Der Ersatztext erscheint nur, wenn es WEDER eigene Zeiten NOCH
+         Mannschaftszeiten gibt - beim Nachwuchs stehen die Zeiten oben
+         bei den sieben Mannschaften. #}
+      {% if s.get('zeiten') or not s.get('teams') %}
       <div class="times">
         {% if s.get('zeiten') %}
           {% for z in s.zeiten %}
@@ -52,6 +56,7 @@
           <div class="none">{{ s.get('zeiten_leer_text') or 'Zeiten auf Anfrage' }}</div>
         {% endif %}
       </div>
+      {% endif %}
 
       {% if s.get('kontakt') %}
       <div class="who">
