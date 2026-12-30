@@ -64,7 +64,7 @@
       zeiten:
         - [Montag, "16:30 – 17:30"]
         - [Mittwoch, "16:30 – 17:30"]
-  link_text: Probetraining anfragen
+  link_text: Lust mit zu kicken?
   link_ziel: "mailto:nachwuchs@eintracht-osterwieck.de?subject=Anfrage%20Nachwuchs"
 
 - id: darts
@@ -90,7 +90,7 @@
         telefon: "0151 50682567"
       - name: Jörg Lindemann, Teamcaptain
         telefon: "0179 4338337"
-  link_text: Mitspielen
+  link_text: Game On
   link_ziel: "mailto:info@eintracht-osterwieck.de?subject=Darts%20bei%20den%20O-Town%20Bulls"
 
 - id: tischtennis
@@ -210,6 +210,6 @@
     personen:
       - name: Lutz Leupold
         telefon: "0179 6639609"
-        mail: info@fallstein-apotheke.de
-  link_text: Beim Neustart dabei sein
-  link_ziel: "mailto:info@fallstein-apotheke.de?subject=Anfrage%20Volleyball"
+        mail: info@eintracht-osterwieck.de
+  link_text: Sei dabei
+  link_ziel: "mailto:info@eintracht-osterwieck.de?subject=Anfrage%20Volleyball"
