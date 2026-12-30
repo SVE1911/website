@@ -64,7 +64,7 @@
       zeiten:
         - [Montag, "16:30 – 17:30"]
         - [Mittwoch, "16:30 – 17:30"]
-  link_text: Lust mit zu kicken?
+  link_text: Probetraining anfragen
   link_ziel: "mailto:nachwuchs@eintracht-osterwieck.de?subject=Anfrage%20Nachwuchs"
 
 - id: darts
@@ -211,5 +211,5 @@
       - name: Lutz Leupold
         telefon: "0179 6639609"
         mail: info@eintracht-osterwieck.de
-  link_text: Sei dabei
+  link_text: Beim Neustart dabei sein
   link_ziel: "mailto:info@eintracht-osterwieck.de?subject=Anfrage%20Volleyball"
