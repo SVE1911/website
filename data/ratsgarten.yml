@@ -5,19 +5,25 @@
 #   laufend   - die beiden LEADER-gefoerderten Vorhaben
 #   bausteine - was bereits abgeschlossen ist
 
+titel: Ratsgarten
+marke: Seit 1911
+
 einleitung: >
-  Die Sportanlage Ratsgarten ist die Heimat der Eintracht. Seit 2020 haben
-  wir sie Schritt für Schritt hergerichtet: mehr Komfort für Zuschauer,
-  bessere Bedingungen für die Mannschaften und weniger Arbeit für das
-  Ehrenamt. Vieles davon ist in Eigenleistung entstanden.
+  Schon über Generationen haben Mitglieder des Vereins und weitere
+  Unterstützer die Anlage weiterentwickelt. Seit 2020 wurden gemeinsam
+  Fortschritte mit großen Schritten erzielt: bessere Bedingungen für
+  Zuschauer, Mannschaften und Verantwortliche. Ein Platz zum Wohlfühlen
+  ist entstanden.
 
 eigenleistung:
-  titel: In Eigenleistung
+  titel: Ehrenamt & Partner
+  ueberschrift: Stück für Stück, Stein für Stein, Projekt für Projekt.
   text: >
-    Die Arbeiten sind Abschnitt für Abschnitt entstanden, getragen von
-    Mitgliedern, Freunden, Partnern und Sponsoren. Was hier steht, haben
-    wir überwiegend selbst gebaut – an Wochenenden, nach Feierabend und
-    mit Technik aus der Region.
+    Die kontinuierliche Weiterentwicklung der letzten Jahre ist nur durch
+    starke Partnerschaften mit regionalen Firmen und Unterstützern
+    möglich. Der kontinuierliche Einsatz im Ehrenamt für den Verein
+    zeichnet uns als Gemeinschaft aus. Die Akquise von Fördermitteln ist
+    dabei ein fortwährendes Thema, das uns als Verein begleitet.
 
 # Bild zum Abschnitt "Was bereits fertig ist"
 bausteine_bild:
