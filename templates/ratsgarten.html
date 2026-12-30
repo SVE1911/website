@@ -1,12 +1,12 @@
 {% extends "base.html" %}
-{% block title %}Projekt Ratsgarten | {{ v.name }}{% endblock %}
+{% block title %}Ratsgarten | {{ v.name }}{% endblock %}
 {% block canonical %}/ratsgarten{% endblock %}
 {% block description %}Was wir auf der Sportanlage Ratsgarten gemacht haben: Rasenplatz, Beregnungsanlage, Mähroboter und die Sanierung des Angers.{% endblock %}
 
 {% block inhalt %}
 <div class="phead">
-  <p class="micro on">Seit 2020</p>
-  <h1>Projekt Ratsgarten</h1>
+  <p class="micro on">{{ marke }}</p>
+  <h1>{{ titel }}</h1>
   <p>{{ einleitung }}</p>
 </div>
 
@@ -14,7 +14,7 @@
   <img src="/img/ratsgarten.jpg" alt="Die Tribüne der Sportanlage Ratsgarten mit dem Schriftzug Willkommen im Ratsgarten">
   <div class="split-txt">
     <p class="micro on">{{ eigenleistung.titel }}</p>
-    <h2>Abschnitt für Abschnitt</h2>
+    <h2>{{ eigenleistung.ueberschrift }}</h2>
     <p>{{ eigenleistung.text }}</p>
   </div>
 </section>
