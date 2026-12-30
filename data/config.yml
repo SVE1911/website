@@ -36,20 +36,20 @@ kopfbereich:
 # hier alle Mannschaften stehen zu haben.
 fussball_de:
   vereinswidget_datei: verein.html
+
+  # Je Mannschaft koennen mehrere Widgets stehen. Jedes bekommt einen
+  # eigenen Knopf. Eine leere Datei wird uebersprungen, der Knopf
+  # erscheint dann gar nicht erst.
   mannschaften:
     - name: 1. Herren
-      datei: herren-1.html
+      widgets:
+        - titel: Spiele
+          datei: herren-1-spiele.html
+        - titel: Kader
+          datei: herren-1-kader.html
+        - titel: Spielberichte
+          datei: herren-1-berichte.html
     - name: 2. Herren
-      datei: herren-2.html
-    - name: B-Jugend
-      datei: b-jugend.html
-    - name: C-Jugend
-      datei: c-jugend.html
-    - name: D-Jugend
-      datei: d-jugend.html
-    - name: E-Jugend
-      datei: e-jugend.html
-    - name: F-Jugend
-      datei: f-jugend.html
-    - name: G-Jugend
-      datei: g-jugend.html
+      widgets:
+        - titel: Spiele
+          datei: herren-2-spiele.html
