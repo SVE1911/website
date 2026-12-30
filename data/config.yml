@@ -53,3 +53,7 @@ fussball_de:
       widgets:
         - titel: Spiele
           datei: herren-2-spiele.html
+        - titel: Kader
+          datei: herren-2-kader.html
+        - titel: Spielberichte
+          datei: herren-2-berichte.html
