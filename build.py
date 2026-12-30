@@ -89,7 +89,15 @@ def schreibe_widget_seiten(fb, ziel):
 
     fb["vereinswidget_url"] = eine("verein", fb.get("vereinswidget", ""))
     for i, m in enumerate(fb.get("mannschaften", [])):
-        m["url"] = eine(f"team-{i}", m.get("widget", ""))
+        # Eine Mannschaft kann mehrere Widgets haben, etwa Spiele, Kader
+        # und Spielberichte. Jedes bekommt eine eigene Miniseite.
+        ansichten = []
+        for j, w in enumerate(m.get("widgets") or []):
+            url = eine(f"team-{i}-{j}", w.get("code", ""))
+            if url:
+                ansichten.append({"titel": w.get("titel", "Spiele"), "url": url})
+        m["ansichten"] = ansichten
+        m["url"] = ansichten[0]["url"] if ansichten else ""
 
     # Solange keine Mannschaftsdatei gefuellt ist, bleibt der ganze
     # Umschalter aus dem Layout. Er kommt automatisch zurueck, sobald
@@ -169,7 +177,9 @@ def main():
     fb = config["fussball_de"]
     fb["vereinswidget"] = lade_widget(fb.get("vereinswidget_datei"))
     for m in fb.get("mannschaften", []):
-        m["widget"] = lade_widget(m.get("datei"))
+        # je Mannschaft koennen mehrere Widgets hinterlegt sein
+        for w in m.get("widgets") or []:
+            w["code"] = lade_widget(w.get("datei"))
     sportarten = lade_yaml("sportarten.yml")
     sponsoren = lade_yaml("sponsoren.yml")
     verein = lade_yaml("verein.yml")
