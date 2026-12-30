@@ -15,8 +15,17 @@
     Fußball begeistert die meisten unserer Mitglieder. Mit der ersten und
     zweiten Herrenmannschaft stellen wir zwei Teams im regulären Spielbetrieb.
     Gespielt wird auf der Sportanlage Ratsgarten.
+  teams:
+    - name: 1. Herren
+      zeiten:
+        - [Montag, "18:30 – 20:00"]
+        - [Mittwoch, "18:30 – 20:00"]
+        - [Freitag, "18:30 – 20:00"]
+    - name: 2. Herren
+      zeiten:
+        - [Dienstag, "18:30 – 20:00"]
+        - [Donnerstag, "18:30 – 20:00"]
   zeiten:
-    - [Trainingszeiten, "TODO ergänzen"]
     - [Spielstätte, "Sportanlage Ratsgarten, Osterwieck"]
   link_text: Spielplan und Tabelle
   link_ziel: /#fussball
