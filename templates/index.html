@@ -84,11 +84,12 @@
   </div>
 
 {% if fb.hat_teamwidgets %}
-  <p class="micro" style="margin:34px 0 14px">Einzelne Mannschaft · Spielplan und Tabelle</p>
-  <div class="tabs" role="tablist" aria-label="Mannschaft wählen">
-    {% for m in fb.mannschaften %}
-    <button class="tab" role="tab" aria-selected="false" data-team="{{ m.name }}" data-url="{{ m.url }}">{{ m.name }}</button>
-    {% endfor %}
+  <p class="micro" style="margin:34px 0 14px">Einzelne Mannschaft</p>
+  <div class="tabs" role="tablist" aria-label="Ansicht wählen">
+    {% for m in fb.mannschaften %}{% for a in m.ansichten %}
+    <button class="tab" role="tab" aria-selected="false"
+            data-team="{{ m.name }} · {{ a.titel }}" data-url="{{ a.url }}">{{ m.name }} · {{ a.titel }}</button>
+    {% endfor %}{% endfor %}
   </div>
   <div class="embed" id="box-team">
     <div class="embed-in">
