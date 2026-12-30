@@ -14,10 +14,16 @@ design:
   vereinsfarbe: "#E0222C"
 
 # Leiste ganz oben. Leer lassen ("") blendet sie aus.
+# Schwarze Leiste ganz oben.
+# Derzeit abgeschaltet, weil sie von Hand gepflegt werden muesste und
+# eine veraltete Spielankuendigung schlechter ist als gar keine.
+#
+# Zum Einschalten einfach einen Text eintragen, zum Beispiel fuer ein
+# Turnier oder die Weihnachtsfeier. Danach wieder leeren.
 hinweisleiste:
-  text: "Heimspiel Samstag, 15:00 · Sportanlage Ratsgarten · Eintritt frei"
-  link_text: "Ansetzungen"
-  link_ziel: "/#fussball"
+  text: ""
+  link_text: ""
+  link_ziel: ""
 
 # Grosses Bild auf der Startseite
 kopfbereich:
